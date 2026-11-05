@@ -1,15 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand Colors -->
+    <!-- Existing launch-screen red; retained to keep that screen unchanged. -->
     <color name="red_primary">#DC2626</color>
     <color name="red_primary_dark">#B91C1C</color>
     <color name="red_accent">#EF4444</color>
     <color name="red_surface_light">#FEF2F2</color>
 
+    <!-- Campus Companion palette: navy foundation with a restrained green accent. -->
+    <color name="brand_primary">#1D3557</color>
+    <color name="brand_primary_dark">#14263D</color>
+    <color name="brand_accent">#2F8065</color>
+    <color name="brand_accent_dark">#24664F</color>
+    <color name="brand_accent_light">#E8F3ED</color>
+    <color name="brand_surface">#EFF4F6</color>
+    <color name="sign_in_status_bar">#14263D</color>
+
     <!-- Standard Neutrals -->
     <color name="white">#FFFFFF</color>
-    <color name="background_light">#F9FAFB</color>
-    <color name="card_border">#E5E7EB</color>
+    <color name="background_light">#F5F7F6</color>
+    <color name="card_border">#E2E9E5</color>
 
     <!-- Dark Glassmorphism Surfaces -->
     <color name="dark_background">#0A0A0C</color>
@@ -17,11 +26,11 @@
     <color name="glass_card_stroke">#33FFFFFF</color>
 
     <!-- Typography Text Tones -->
-    <color name="text_primary">#111827</color>
-    <color name="text_secondary">#6B7280</color>
-    <color name="text_muted">#9CA3AF</color>
+    <color name="text_primary">#1E2D39</color>
+    <color name="text_secondary">#5F6F7B</color>
+    <color name="text_muted">#788792</color>
 
     <!-- Text Colors -->
     <color name="text_white_primary">#FFFFFF</color>
-    <color name="text_white_secondary">#9CA3AF</color>
+    <color name="text_white_secondary">#D4DFE5</color>
 </resources>

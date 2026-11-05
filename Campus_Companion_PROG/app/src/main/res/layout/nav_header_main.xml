@@ -13,7 +13,7 @@
         android:layout_width="64dp"
         android:layout_height="64dp"
         android:layout_marginBottom="12dp"
-        app:cardBackgroundColor="#DC2626"
+        app:cardBackgroundColor="@color/brand_primary"
         app:cardCornerRadius="32dp"
         app:cardElevation="0dp">
 
@@ -33,7 +33,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Campus Companion PROG"
-        android:textColor="#111827"
+        android:textColor="@color/text_primary"
         android:textSize="16sp"
         android:textStyle="bold" />
 
@@ -42,7 +42,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="student@university.ac.za"
-        android:textColor="#6B7280"
+        android:textColor="@color/text_secondary"
         android:textSize="13sp" />
 
 </LinearLayout>

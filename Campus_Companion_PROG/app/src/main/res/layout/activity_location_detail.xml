@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F9FAFB">
+    android:background="@color/background_light">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -61,7 +62,7 @@
                         android:background="@drawable/bg_category_badge"
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="4dp"
-                        android:text="Category"
+                        tools:text="LIBRARY"
                         android:textColor="#FFFFFF"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -72,7 +73,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="Location Title"
+                        tools:text="Main Library — Quiet Study Floor"
                         android:textColor="#FFFFFF"
                         android:textSize="22sp"
                         android:textStyle="bold" />
@@ -83,7 +84,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="⭐ 0.0 • 0m away"
+                        tools:text="Quiet 4/5 • Indoor"
                         android:textColor="#E5E7EB"
                         android:textSize="13sp" />
                 </LinearLayout>
@@ -117,14 +118,14 @@
                             android:layout_width="22dp"
                             android:layout_height="22dp"
                             android:src="@drawable/ic_events_vector"
-                            app:tint="#6B7280" />
+                            app:tint="@color/text_secondary" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:text="@string/hours"
-                            android:textColor="#9CA3AF"
+                            android:textColor="@color/text_muted"
                             android:textSize="11sp" />
 
                         <TextView
@@ -132,8 +133,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="--:--"
-                            android:textColor="#111827"
+                            tools:text="07:00–22:00"
+                            android:textColor="@color/text_primary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -154,14 +155,14 @@
                             android:layout_width="22dp"
                             android:layout_height="22dp"
                             android:src="@drawable/ic_chair"
-                            app:tint="#6B7280" />
+                            app:tint="@color/text_secondary" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:text="@string/quiet_level"
-                            android:textColor="#9CA3AF"
+                            android:textColor="@color/text_muted"
                             android:textSize="11sp" />
 
                         <TextView
@@ -169,8 +170,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="0 seats"
-                            android:textColor="#111827"
+                            tools:text="Quiet 4/5"
+                            android:textColor="@color/text_primary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -191,14 +192,14 @@
                             android:layout_width="22dp"
                             android:layout_height="22dp"
                             android:src="@drawable/ic_place"
-                            app:tint="@color/red_primary" />
+                            app:tint="@color/brand_primary" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:text="@string/format"
-                            android:textColor="#9CA3AF"
+                            android:textColor="@color/text_muted"
                             android:textSize="11sp" />
 
                         <TextView
@@ -206,8 +207,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="Open"
-                            android:textColor="#111827"
+                            tools:text="Indoor"
+                            android:textColor="@color/text_primary"
                             android:textSize="13sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -228,7 +229,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/about_this_space"
-                    android:textColor="#111827"
+                    android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -238,8 +239,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:lineSpacingExtra="3dp"
-                    android:text="Space description goes here."
-                    android:textColor="#6B7280"
+                    tools:text="A quiet study space with desks and campus Wi-Fi."
+                    android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
             </LinearLayout>
 
@@ -259,7 +260,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/facilities"
-                    android:textColor="#111827"
+                    android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -295,7 +296,7 @@
             android:textColor="#FFFFFF"
             android:textSize="15sp"
             android:textStyle="bold"
-            app:backgroundTint="@color/red_primary"
+            app:backgroundTint="@color/brand_primary"
             app:cornerRadius="27dp" />
 
         <!-- Bookmark / Save Button -->
@@ -309,7 +310,7 @@
             android:padding="12dp"
             android:scaleType="centerInside"
             android:src="@drawable/ic_bookmark_vector"
-            app:tint="@color/red_primary" />
+            app:tint="@color/brand_primary" />
     </LinearLayout>
 
 </RelativeLayout>

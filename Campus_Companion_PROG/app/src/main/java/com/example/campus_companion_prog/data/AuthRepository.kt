@@ -51,7 +51,7 @@ class AuthRepository(
         }
 
         return try {
-            Log.i(TAG, "Registering new account for $normalisedEmail")
+            Log.i(TAG, "Registering new Firebase account")
             val user = withTimeout(AUTH_TIMEOUT_MS) {
                 val authResult = auth.createUserWithEmailAndPassword(normalisedEmail, password).await()
                 val created = authResult.user
@@ -64,9 +64,9 @@ class AuthRepository(
                 created
             }
 
-            Log.i(TAG, "Firebase user created uid=${user.uid} — upserting API profile")
+            Log.i(TAG, "Firebase account created — upserting API profile")
             val profile = syncProfileOrLocal(user, name)
-            Log.i(TAG, "Profile ready uid=${profile.uid} name=${profile.name}")
+            Log.i(TAG, "Profile ready")
             Result.success(profile)
         } catch (ex: TimeoutCancellationException) {
             Log.e(TAG, "Register timed out", ex)
@@ -97,14 +97,14 @@ class AuthRepository(
         }
 
         return try {
-            Log.i(TAG, "Signing in $normalisedEmail")
+            Log.i(TAG, "Signing in with Firebase email/password")
             val user = withTimeout(AUTH_TIMEOUT_MS) {
                 val authResult = auth.signInWithEmailAndPassword(normalisedEmail, password).await()
                 authResult.user ?: throw IllegalStateException("Firebase returned no user")
             }
 
             val profile = syncProfileOrLocal(user, nameOverride = null)
-            Log.i(TAG, "Sign-in OK uid=${profile.uid} name=${profile.name}")
+            Log.i(TAG, "Sign-in completed")
             Result.success(profile)
         } catch (ex: TimeoutCancellationException) {
             Log.e(TAG, "Sign-in timed out", ex)
@@ -136,6 +136,30 @@ class AuthRepository(
             Result.failure(apiFailure(ex))
         } catch (ex: Exception) {
             Result.failure(IllegalStateException(ex.message ?: "Could not load profile."))
+        }
+    }
+
+    /** Update the Firebase display name and keep the API profile in step. */
+    suspend fun updateDisplayName(fullName: String): Result<UserProfile> {
+        val name = fullName.trim()
+        validateName(name)?.let { return Result.failure(IllegalArgumentException(it)) }
+        val user = currentUser
+            ?: return Result.failure(IllegalStateException("Not signed in."))
+
+        return try {
+            withTimeout(AUTH_TIMEOUT_MS) {
+                user.updateProfile(
+                    UserProfileChangeRequest.Builder().setDisplayName(name).build()
+                ).await()
+            }
+            Result.success(syncProfileOrLocal(user, name))
+        } catch (ex: TimeoutCancellationException) {
+            Result.failure(IllegalStateException(TIMEOUT_MESSAGE))
+        } catch (ex: CancellationException) {
+            throw ex
+        } catch (ex: Exception) {
+            Log.e(TAG, "Display name update failed", ex)
+            Result.failure(IllegalStateException(ex.message ?: "Could not update your name."))
         }
     }
 

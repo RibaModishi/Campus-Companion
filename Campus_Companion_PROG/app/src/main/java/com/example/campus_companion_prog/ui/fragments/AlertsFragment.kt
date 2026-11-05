@@ -39,13 +39,13 @@ class AlertsFragment : Fragment() {
             notificationList = notificationList.map { it.copy(isUnread = false) }.toMutableList()
             adapter.updateList(notificationList)
             updateUnreadCount()
-            Toast.makeText(requireContext(), "All notifications marked as read", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), getString(R.string.mark_all_read_done), Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun setupRecyclerView() {
         adapter = NotificationAdapter(notificationList) { selectedItem ->
-            Toast.makeText(requireContext(), "Clicked: ${selectedItem.title}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), selectedItem.title, Toast.LENGTH_SHORT).show()
         }
         binding.rvNotifications.layoutManager = LinearLayoutManager(requireContext())
         binding.rvNotifications.adapter = adapter

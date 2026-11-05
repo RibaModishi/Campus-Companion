@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F9FAFB">
+    android:background="@color/background_light">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -26,14 +26,14 @@
                 android:layout_alignParentStart="true"
                 android:backgroundTint="#F3F4F6"
                 app:icon="@drawable/ic_arrow_back"
-                app:iconTint="#111827" />
+                app:iconTint="@color/text_primary" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerInParent="true"
-                android:text="My Profile"
-                android:textColor="#111827"
+                android:text="@string/my_profile"
+                android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -45,7 +45,7 @@
                 android:layout_alignParentEnd="true"
                 android:backgroundTint="#F3F4F6"
                 app:icon="@drawable/ic_settings"
-                app:iconTint="#111827" />
+                app:iconTint="@color/text_primary" />
         </RelativeLayout>
 
         <!-- Avatar Container -->
@@ -59,9 +59,9 @@
                 android:layout_width="110dp"
                 android:layout_height="110dp"
                 android:layout_centerInParent="true"
-                app:cardBackgroundColor="#DC2626"
+                app:cardBackgroundColor="@color/red_primary_dark"
                 app:cardCornerRadius="55dp"
-                app:strokeColor="#DC2626"
+                app:strokeColor="@color/red_primary_dark"
                 app:strokeWidth="3dp">
 
                 <TextView
@@ -82,7 +82,7 @@
                 android:layout_height="36dp"
                 android:layout_alignParentEnd="true"
                 android:layout_alignParentBottom="true"
-                android:backgroundTint="#DC2626"
+                android:backgroundTint="@color/red_primary_dark"
                 app:icon="@drawable/ic_edit"
                 app:iconSize="18dp"
                 app:iconTint="#FFFFFF" />
@@ -95,9 +95,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="12dp"
-            android:hint="[User Full Name]"
-            android:textColor="#111827"
-            android:textColorHint="#9CA3AF"
+            android:textColor="@color/text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -107,9 +105,8 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="2dp"
-            android:hint="[Academic Program / Year]"
-            android:textColor="#6B7280"
-            android:textColorHint="#9CA3AF"
+            android:visibility="gone"
+            android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
         <TextView
@@ -118,9 +115,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="2dp"
-            android:hint="[student@university.ac.za]"
-            android:textColor="#9CA3AF"
-            android:textColorHint="#9CA3AF"
+            android:textColor="@color/text_muted"
             android:textSize="12sp" />
 
         <!-- Quick Stats Container -->
@@ -143,17 +138,17 @@
                     android:id="@+id/tvStatSavedCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:hint="0"
-                    android:textColor="#DC2626"
-                    android:textColorHint="#DC2626"
+                    android:text="0"
+                    android:textColor="@color/red_primary_dark"
+                    android:textColorHint="@color/red_primary_dark"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Saved"
-                    android:textColor="#6B7280"
+                    android:text="@string/saved_short"
+                    android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -168,17 +163,17 @@
                     android:id="@+id/tvStatViewedCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:hint="0"
-                    android:textColor="#DC2626"
-                    android:textColorHint="#DC2626"
+                    android:text="0"
+                    android:textColor="@color/red_primary_dark"
+                    android:textColorHint="@color/red_primary_dark"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Viewed"
-                    android:textColor="#6B7280"
+                    android:text="@string/viewed"
+                    android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -193,17 +188,17 @@
                     android:id="@+id/tvStatNotifsCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:hint="0"
-                    android:textColor="#DC2626"
-                    android:textColorHint="#DC2626"
+                    android:text="0"
+                    android:textColor="@color/red_primary_dark"
+                    android:textColorHint="@color/red_primary_dark"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Notifs"
-                    android:textColor="#6B7280"
+                    android:text="@string/notifications_short"
+                    android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
@@ -231,7 +226,7 @@
                     android:layout_height="24dp"
                     android:layout_centerVertical="true"
                     android:src="@drawable/ic_edit"
-                    app:tint="#DC2626" />
+                    app:tint="@color/red_primary_dark" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -239,8 +234,8 @@
                     android:layout_centerVertical="true"
                     android:layout_marginStart="16dp"
                     android:layout_toEndOf="@id/icEditProfile"
-                    android:text="Edit Profile Name"
-                    android:textColor="#111827"
+                    android:text="@string/edit_profile_name"
+                    android:textColor="@color/text_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -251,7 +246,7 @@
                     android:layout_centerVertical="true"
                     android:rotation="180"
                     android:src="@drawable/ic_arrow_back"
-                    app:tint="#9CA3AF" />
+                    app:tint="@color/text_muted" />
             </RelativeLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -277,7 +272,7 @@
                     android:layout_height="24dp"
                     android:layout_centerVertical="true"
                     android:src="@drawable/ic_bookmark_filled"
-                    app:tint="#3B82F6" />
+                    app:tint="@color/red_primary_dark" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -285,8 +280,8 @@
                     android:layout_centerVertical="true"
                     android:layout_marginStart="16dp"
                     android:layout_toEndOf="@id/icSavedItems"
-                    android:text="My Saved Items"
-                    android:textColor="#111827"
+                    android:text="@string/saved_items"
+                    android:textColor="@color/text_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -297,7 +292,7 @@
                     android:layout_centerVertical="true"
                     android:rotation="180"
                     android:src="@drawable/ic_arrow_back"
-                    app:tint="#9CA3AF" />
+                    app:tint="@color/text_muted" />
             </RelativeLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -323,7 +318,7 @@
                     android:layout_height="24dp"
                     android:layout_centerVertical="true"
                     android:src="@drawable/ic_settings"
-                    app:tint="#F59E0B" />
+                    app:tint="@color/red_primary_dark" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -331,8 +326,8 @@
                     android:layout_centerVertical="true"
                     android:layout_marginStart="16dp"
                     android:layout_toEndOf="@id/icNotifications"
-                    android:text="Notifications"
-                    android:textColor="#111827"
+                    android:text="@string/alerts"
+                    android:textColor="@color/text_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -343,7 +338,7 @@
                     android:layout_centerVertical="true"
                     android:rotation="180"
                     android:src="@drawable/ic_arrow_back"
-                    app:tint="#9CA3AF" />
+                    app:tint="@color/text_muted" />
             </RelativeLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -370,7 +365,7 @@
                     android:layout_height="24dp"
                     android:layout_centerVertical="true"
                     android:src="@drawable/ic_person"
-                    app:tint="#10B981" />
+                    app:tint="@color/red_primary_dark" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -378,8 +373,8 @@
                     android:layout_centerVertical="true"
                     android:layout_marginStart="16dp"
                     android:layout_toEndOf="@id/icChangePhoto"
-                    android:text="Change Profile Photo"
-                    android:textColor="#111827"
+                    android:text="@string/change_profile_photo"
+                    android:textColor="@color/text_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -390,7 +385,7 @@
                     android:layout_centerVertical="true"
                     android:rotation="180"
                     android:src="@drawable/ic_arrow_back"
-                    app:tint="#9CA3AF" />
+                    app:tint="@color/text_muted" />
             </RelativeLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -400,7 +395,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
-            app:cardBackgroundColor="#FEF2F2"
+            app:cardBackgroundColor="@color/red_surface_light"
             app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
             app:strokeColor="#FCA5A5"
@@ -416,8 +411,8 @@
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="16dp"
-                    android:text="Log Out"
-                    android:textColor="#DC2626"
+                    android:text="@string/sign_out"
+                    android:textColor="@color/red_primary_dark"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -428,7 +423,7 @@
                     android:layout_centerVertical="true"
                     android:rotation="180"
                     android:src="@drawable/ic_arrow_back"
-                    app:tint="#DC2626" />
+                    app:tint="@color/red_primary_dark" />
             </RelativeLayout>
         </com.google.android.material.card.MaterialCardView>
 

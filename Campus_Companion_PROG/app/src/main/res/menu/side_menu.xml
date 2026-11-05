@@ -4,48 +4,48 @@
         <item
             android:id="@+id/nav_home"
             android:icon="@drawable/ic_school"
-            android:title="Home" />
+            android:title="@string/nav_home" />
         <item
             android:id="@+id/nav_navigate"
             android:icon="@drawable/ic_place"
-            android:title="Navigate" />
+            android:title="@string/nav_navigate" />
         <item
             android:id="@+id/nav_events"
             android:icon="@drawable/ic_events"
-            android:title="Events" />
+            android:title="@string/nav_events" />
         <item
             android:id="@+id/nav_saved"
             android:icon="@drawable/ic_bookmark"
-            android:title="Saved Locations" />
+            android:title="@string/saved_items" />
         <item
             android:id="@+id/nav_alerts"
             android:icon="@drawable/ic_calendar_today"
-            android:title="Campus Alerts" />
+            android:title="@string/nav_alerts" />
     </group>
 
-    <item android:title="Account &amp; Settings">
+    <item android:title="@string/account_settings">
         <menu>
             <item
                 android:id="@+id/nav_profile"
                 android:icon="@drawable/ic_person"
-                android:title="My Profile" />
+                android:title="@string/my_profile" />
             <item
                 android:id="@+id/nav_settings"
                 android:icon="@drawable/ic_settings"
-                android:title="Settings" />
+                android:title="@string/settings" />
         </menu>
     </item>
 
-    <item android:title="Support">
+    <item android:title="@string/support">
         <menu>
             <item
                 android:id="@+id/nav_help"
                 android:icon="@drawable/ic_filter_list"
-                android:title="Help &amp; Feedback" />
+                android:title="@string/help_feedback" />
             <item
                 android:id="@+id/nav_logout"
                 android:icon="@drawable/ic_arrow_back"
-                android:title="Logout" />
+                android:title="@string/sign_out" />
         </menu>
     </item>
 </menu>

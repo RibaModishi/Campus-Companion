@@ -3,59 +3,60 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_geometric_lines"
-    android:fillViewport="true">
+    android:background="@drawable/bg_sign_in_gradient"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    android:overScrollMode="never">
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="24dp">
+        android:paddingStart="24dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="32dp">
 
-        <LinearLayout
-            android:id="@+id/topBar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:orientation="horizontal">
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_translucent_icon"
+            android:contentDescription="@string/back"
+            android:padding="12dp"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/white" />
 
-            <ImageButton
-                android:id="@+id/btnBack"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:background="@drawable/bg_translucent_icon"
-                android:contentDescription="Back"
-                android:src="@drawable/ic_school"
-                app:tint="#FFFFFF" />
+        <FrameLayout
+            android:id="@+id/signInLockBadge"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_below="@id/btnBack"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_sign_in_badge">
 
-            <FrameLayout
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:layout_marginStart="12dp"
-                android:background="@drawable/bg_translucent_icon">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:text="🔐"
-                    android:textSize="26sp" />
-            </FrameLayout>
-        </LinearLayout>
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/secure_sign_in"
+                android:src="@drawable/ic_lock_outline"
+                app:tint="@color/red_primary_dark" />
+        </FrameLayout>
 
         <LinearLayout
             android:id="@+id/headerTextLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/topBar"
-            android:layout_marginTop="20dp"
+            android:layout_below="@id/signInLockBadge"
+            android:layout_marginTop="14dp"
             android:orientation="vertical">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/sign_in"
-                android:textColor="#FFFFFF"
-                android:textSize="32sp"
+                android:textColor="@color/white"
+                android:textSize="30sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -63,26 +64,26 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="@string/sign_in_subtitle"
-                android:textColor="@color/text_white_secondary"
-                android:textSize="13sp" />
+                android:textColor="#FFFFDDE3"
+                android:textSize="14sp" />
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/signInCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/headerTextLayout"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="24dp"
-            android:background="@drawable/bg_white_card"
+            android:layout_marginTop="22dp"
+            android:background="@drawable/bg_sign_in_card"
             android:elevation="8dp"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:padding="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/student_email"
-                android:textColor="#1F2937"
+                android:textColor="@color/text_primary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -90,31 +91,37 @@
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                app:boxCornerRadiusBottomEnd="16dp"
-                app:boxCornerRadiusBottomStart="16dp"
-                app:boxCornerRadiusTopEnd="16dp"
-                app:boxCornerRadiusTopStart="16dp"
-                app:boxStrokeColor="#E5E7EB"
+                android:layout_marginTop="7dp"
+                app:boxBackgroundColor="#FFFFF8FA"
+                app:boxCornerRadiusBottomEnd="14dp"
+                app:boxCornerRadiusBottomStart="14dp"
+                app:boxCornerRadiusTopEnd="14dp"
+                app:boxCornerRadiusTopStart="14dp"
+                app:boxStrokeColor="#FFE5E7EB"
                 app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etStudentEmail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="student@university.ac.za"
+                    android:autofillHints="emailAddress"
+                    android:hint="@string/student_email_hint"
                     android:inputType="textEmailAddress"
-                    android:textColor="#1F2937"
-                    android:textColorHint="#9CA3AF"
+                    android:minHeight="52dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:singleLine="true"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="#FF6B7280"
                     android:textSize="14sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="14dp"
                 android:text="@string/password"
-                android:textColor="#1F2937"
+                android:textColor="@color/text_primary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -122,70 +129,90 @@
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                app:boxCornerRadiusBottomEnd="16dp"
-                app:boxCornerRadiusBottomStart="16dp"
-                app:boxCornerRadiusTopEnd="16dp"
-                app:boxCornerRadiusTopStart="16dp"
-                app:boxStrokeColor="#E5E7EB"
+                android:layout_marginTop="7dp"
+                app:boxBackgroundColor="#FFFFF8FA"
+                app:boxCornerRadiusBottomEnd="14dp"
+                app:boxCornerRadiusBottomStart="14dp"
+                app:boxCornerRadiusTopEnd="14dp"
+                app:boxCornerRadiusTopStart="14dp"
+                app:boxStrokeColor="#FFE5E7EB"
                 app:endIconMode="password_toggle"
+                app:endIconTint="@color/text_secondary"
                 app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etPassword"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="••••••••"
+                    android:autofillHints="password"
+                    android:hint="@string/password_hint"
+                    android:imeOptions="actionDone"
                     android:inputType="textPassword"
-                    android:textColor="#1F2937"
-                    android:textColorHint="#9CA3AF"
+                    android:minHeight="52dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:singleLine="true"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="#FF6B7280"
                     android:textSize="14sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnMicrosoftSso"
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="20dp"
+                android:layout_height="52dp"
+                android:layout_marginTop="18dp"
                 android:text="@string/sign_in"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/white"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                app:backgroundTint="@color/red_primary"
-                app:cornerRadius="27dp" />
+                app:backgroundTint="@color/red_primary_dark"
+                app:cornerRadius="26dp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginVertical="16dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
                 android:text="@string/or"
-                android:textColor="#9CA3AF"
+                android:textColor="@color/text_muted"
                 android:textSize="12sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnBiometric"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
+                android:layout_height="52dp"
                 android:text="@string/biometric_login"
-                android:textColor="#1F2937"
+                android:textColor="@color/text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                app:cornerRadius="27dp"
-                app:strokeColor="#E5E7EB"
+                app:cornerRadius="26dp"
+                app:strokeColor="@color/card_border"
                 app:strokeWidth="1dp" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="14dp"
                 android:gravity="center"
-                android:text="@string/new_here_hint"
-                android:textColor="#9CA3AF"
+                android:text="@string/sign_in_security_note"
+                android:textColor="@color/text_secondary"
                 android:textSize="11sp" />
 
+            <TextView
+                android:id="@+id/tvNewHereHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:padding="4dp"
+                android:text="@string/new_here_hint"
+                android:textColor="@color/red_primary_dark"
+                android:textSize="12sp" />
         </LinearLayout>
-
     </RelativeLayout>
 </ScrollView>

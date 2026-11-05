@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F9FAFB"
+    android:background="@color/background_light"
     android:padding="20dp">
 
     <LinearLayout
@@ -28,7 +29,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/good_morning"
-                    android:textColor="#6B7280"
+                    android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
 
                 <TextView
@@ -36,8 +37,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Student"
-                    android:textColor="#111827"
+                    android:text="@string/student"
+                    android:textColor="@color/text_primary"
                     android:textSize="22sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -54,8 +55,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:text="LM"
-                    android:textColor="#E11D48"
+                    tools:text="ST"
+                    android:textColor="@color/red_primary_dark"
                     android:textSize="14sp"
                     android:textStyle="bold" />
             </FrameLayout>
@@ -74,17 +75,17 @@
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:src="@drawable/ic_search"
-                app:tint="#9CA3AF" />
+                app:tint="@color/red_primary_dark" />
 
             <EditText
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_marginStart="12dp"
                 android:background="@null"
-                android:hint="Search spaces, events, opportunities..."
+                android:hint="@string/search_home"
                 android:inputType="text"
-                android:textColor="#111827"
-                android:textColorHint="#9CA3AF"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
                 android:textSize="13sp" />
         </LinearLayout>
 
@@ -115,7 +116,7 @@
                     android:contentDescription="@string/open_spaces"
                     android:padding="7dp"
                     android:src="@drawable/ic_map_vector"
-                    app:tint="@color/red_primary" />
+                    app:tint="@color/red_primary_dark" />
 
                 <TextView
                     android:id="@+id/tvOpenSpacesCount"
@@ -123,7 +124,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:text="12"
-                    android:textColor="#E11D48"
+                    android:textColor="@color/red_primary_dark"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -132,7 +133,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="@string/open_spaces"
-                    android:textColor="#9CA3AF"
+                    android:textColor="@color/text_muted"
                     android:textSize="11sp" />
             </LinearLayout>
 
@@ -155,7 +156,7 @@
                     android:contentDescription="@string/new_events"
                     android:padding="7dp"
                     android:src="@drawable/ic_events_vector"
-                    app:tint="@color/red_primary" />
+                    app:tint="@color/red_primary_dark" />
 
                 <TextView
                     android:id="@+id/tvNewEventsCount"
@@ -163,7 +164,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:text="5"
-                    android:textColor="#E11D48"
+                    android:textColor="@color/red_primary_dark"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -172,7 +173,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="@string/new_events"
-                    android:textColor="#9CA3AF"
+                    android:textColor="@color/text_muted"
                     android:textSize="11sp" />
             </LinearLayout>
 
@@ -195,7 +196,7 @@
                     android:contentDescription="@string/saved_items"
                     android:padding="7dp"
                     android:src="@drawable/ic_bookmark_filled_vector"
-                    app:tint="@color/red_primary" />
+                    app:tint="@color/red_primary_dark" />
 
                 <TextView
                     android:id="@+id/tvSavedItemsCount"
@@ -203,7 +204,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:text="4"
-                    android:textColor="#E11D48"
+                    android:textColor="@color/red_primary_dark"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -212,7 +213,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="@string/saved_items"
-                    android:textColor="#9CA3AF"
+                    android:textColor="@color/text_muted"
                     android:textSize="11sp" />
             </LinearLayout>
         </LinearLayout>
@@ -239,7 +240,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/weather"
-                    android:textColor="#111827"
+                    android:textColor="@color/text_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -249,7 +250,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:text="@string/weather_tap_hint"
-                    android:textColor="#6B7280"
+                    android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
                 <com.google.android.material.button.MaterialButton
@@ -261,7 +262,7 @@
                     android:text="@string/check_weather"
                     app:icon="@drawable/ic_notifications"
                     app:iconGravity="textStart"
-                    app:iconTint="@color/red_primary" />
+                    app:iconTint="@color/red_primary_dark" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -276,7 +277,7 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
                 android:text="@string/nearby_spaces"
-                android:textColor="#111827"
+                android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -289,7 +290,7 @@
                 android:paddingHorizontal="12dp"
                 android:paddingVertical="4dp"
                 android:text="@string/see_all"
-                android:textColor="#E11D48"
+                android:textColor="@color/red_primary_dark"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </RelativeLayout>
@@ -314,7 +315,7 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
                 android:text="@string/latest_opportunities"
-                android:textColor="#111827"
+                android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -327,7 +328,7 @@
                 android:paddingHorizontal="12dp"
                 android:paddingVertical="4dp"
                 android:text="@string/see_all"
-                android:textColor="#E11D48"
+                android:textColor="@color/red_primary_dark"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </RelativeLayout>

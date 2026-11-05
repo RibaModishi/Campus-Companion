@@ -65,9 +65,23 @@ class FavouriteOfflineRepository(private val context: Context) {
                     }
                 )
             )
-            dao.deleteByIds(pending.map { it.id })
-            Log.i(TAG, "Synced ${response.syncResults.size} actions")
-            Result.success(response.syncResults.size)
+            val completedIds = pending.filter { action ->
+                response.syncResults.any { result ->
+                    result.itemType.equals(action.itemType, ignoreCase = true) &&
+                        result.itemId == action.itemId &&
+                        result.action.equals(action.action, ignoreCase = true) &&
+                        result.success
+                }
+            }.map { it.id }
+            if (completedIds.isNotEmpty()) dao.deleteByIds(completedIds)
+            val completedCount = completedIds.size
+            val pendingCount = pending.size - completedCount
+            Log.i(TAG, "Synced $completedCount actions; $pendingCount remain queued")
+            if (pendingCount > 0) {
+                Result.failure(IllegalStateException("$pendingCount saved changes are still waiting to sync."))
+            } else {
+                Result.success(completedCount)
+            }
         } catch (ex: Exception) {
             Log.e(TAG, "Sync failed", ex)
             Result.failure(ex)

@@ -18,7 +18,7 @@ import com.google.firebase.messaging.RemoteMessage
 class CampusMessagingService : FirebaseMessagingService() {
 
     override fun onNewToken(token: String) {
-        Log.i(TAG, "FCM token=$token")
+        Log.i(TAG, "FCM registration token refreshed")
         LocalPreferences(this).fcmToken = token
     }
 

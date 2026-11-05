@@ -49,7 +49,7 @@ class HomeFragment : Fragment() {
 
         binding.tvGreeting.text = getDynamicGreeting()
         binding.tvUserName.text =
-            authRepository.currentUser?.displayName?.takeIf { it.isNotBlank() } ?: "Student"
+            authRepository.currentUser?.displayName?.takeIf { it.isNotBlank() } ?: getString(R.string.student)
         loadProfileName()
 
         spacesAdapter = LocationAdapter { location ->
@@ -88,10 +88,17 @@ class HomeFragment : Fragment() {
     }
 
     private fun showWeatherPicker() {
-        val labels = arrayOf("Live / default", "Rain", "Hot", "Cold", "Wind", "Clear")
+        val labels = arrayOf(
+            getString(R.string.weather_live_default),
+            getString(R.string.weather_rain),
+            getString(R.string.weather_hot),
+            getString(R.string.weather_cold),
+            getString(R.string.weather_wind),
+            getString(R.string.weather_clear_option)
+        )
         val codes = arrayOf(null, "RAIN", "HOT", "COLD", "WIND", "CLEAR")
         AlertDialog.Builder(requireContext())
-            .setTitle("Campus weather")
+            .setTitle(R.string.weather_dialog_title)
             .setItems(labels) { _, which ->
                 loadDashboard(mockCondition = codes[which])
             }
@@ -150,7 +157,7 @@ class HomeFragment : Fragment() {
                 .onFailure { error ->
                     Toast.makeText(
                         requireContext(),
-                        error.message ?: "Could not load weather",
+                        error.message ?: getString(R.string.could_not_load),
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -180,11 +187,11 @@ class HomeFragment : Fragment() {
 
     private fun getDynamicGreeting(): String {
         return when (Calendar.getInstance()[Calendar.HOUR_OF_DAY]) {
-            in 5..11 -> "Good morning"
-            12 -> "Good noon"
-            in 13..17 -> "Good afternoon"
-            in 18..22 -> "Good evening"
-            else -> "Good night"
+            in 5..11 -> getString(R.string.good_morning)
+            12 -> getString(R.string.good_noon)
+            in 13..17 -> getString(R.string.good_afternoon)
+            in 18..22 -> getString(R.string.good_evening)
+            else -> getString(R.string.good_night)
         }
     }
 

@@ -64,7 +64,7 @@ class MainActivity : LocalizedActivity() {
                 }
                 R.id.nav_profile -> navController.navigate(R.id.nav_profile)
                 R.id.nav_help -> {
-                    Toast.makeText(this, "Help & Feedback feature option selected", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.help_feedback_hint), Toast.LENGTH_LONG).show()
                 }
                 R.id.nav_logout -> logout()
             }
@@ -78,7 +78,7 @@ class MainActivity : LocalizedActivity() {
 
     private fun logout() {
         AuthRepository().signOut()
-        Toast.makeText(this, "Logged out", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, getString(R.string.sign_out), Toast.LENGTH_SHORT).show()
         startActivity(Intent(this, LaunchActivity::class.java))
         finish()
     }

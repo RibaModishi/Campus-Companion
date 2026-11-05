@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.campus_companion_prog.api.EventOrOpportunity
 import com.example.campus_companion_prog.databinding.ItemEventBinding
+import com.example.campus_companion_prog.ui.CampusImages
 
 class EventAdapter(
     private val onClick: (EventOrOpportunity) -> Unit
@@ -30,6 +31,7 @@ class EventAdapter(
     inner class VH(private val binding: ItemEventBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(row: Row) {
             val item = row.event
+            binding.ivEventPhoto.setImageResource(CampusImages.forEvent(item))
             binding.tvEventBadge.text = item.type.replace('_', ' ')
             binding.tvEventTitle.text = item.title
             val date = item.startDateTime.take(10)

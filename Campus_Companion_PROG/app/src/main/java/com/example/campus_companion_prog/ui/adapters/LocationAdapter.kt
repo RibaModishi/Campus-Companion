@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.campus_companion_prog.api.CampusLocation
 import com.example.campus_companion_prog.databinding.ItemLocationBinding
 import com.example.campus_companion_prog.domain.WeatherRules
+import com.example.campus_companion_prog.ui.CampusImages
 
 class LocationAdapter(
     private val onClick: (CampusLocation) -> Unit
@@ -32,6 +33,7 @@ class LocationAdapter(
     inner class VH(private val binding: ItemLocationBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(row: Row) {
             val item = row.location
+            binding.ivLocationPhoto.setImageResource(CampusImages.forLocation(item))
             binding.tvLocationBadge.text = item.category.replace('_', ' ')
             binding.tvLocationTitle.text = item.name
             binding.tvLocationMeta.text =

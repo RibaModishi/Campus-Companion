@@ -11,6 +11,7 @@ import com.example.campus_companion_prog.api.EventOrOpportunity
 import com.example.campus_companion_prog.data.CampusRepository
 import com.example.campus_companion_prog.data.FavouriteOfflineRepository
 import com.example.campus_companion_prog.databinding.ActivityEventDetailBinding
+import com.example.campus_companion_prog.ui.CampusImages
 import kotlinx.coroutines.launch
 
 class EventDetailActivity : LocalizedActivity() {
@@ -74,6 +75,7 @@ class EventDetailActivity : LocalizedActivity() {
     }
 
     private fun populateEventDetails(event: EventOrOpportunity) {
+        binding.ivEventHero.setImageResource(CampusImages.forEvent(event))
         binding.tvTag.text = event.type.replace('_', ' ')
         binding.tvTitle.text = event.title
         binding.tvOrganisation.text = event.organiser

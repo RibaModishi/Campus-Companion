@@ -11,6 +11,7 @@ import com.example.campus_companion_prog.api.CampusLocation
 import com.example.campus_companion_prog.data.CampusRepository
 import com.example.campus_companion_prog.data.FavouriteOfflineRepository
 import com.example.campus_companion_prog.databinding.ActivityLocationDetailBinding
+import com.example.campus_companion_prog.ui.CampusImages
 import com.google.android.material.chip.Chip
 import kotlinx.coroutines.launch
 
@@ -89,6 +90,7 @@ class LocationDetailActivity : LocalizedActivity() {
     }
 
     private fun populateLocationDetails(location: CampusLocation) {
+        binding.ivLocationHero.setImageResource(CampusImages.forLocation(location))
         binding.tvCategoryTag.text = location.category.replace('_', ' ')
         binding.tvLocationTitle.text = location.name
         binding.tvLocationSubtext.text = getString(

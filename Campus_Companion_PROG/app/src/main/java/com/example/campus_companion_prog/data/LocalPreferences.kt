@@ -9,7 +9,8 @@ import android.util.Log
  */
 class LocalPreferences(context: Context) {
 
-    private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    private val appContext = context.applicationContext
+    private val prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     var pushNotificationsEnabled: Boolean
         get() = prefs.getBoolean(KEY_PUSH, true)
@@ -39,9 +40,7 @@ class LocalPreferences(context: Context) {
         }
 
     fun clearLocalCache() {
-        val lang = preferredLanguage
-        prefs.edit().clear().apply()
-        preferredLanguage = lang
+        appContext.cacheDir.listFiles()?.forEach { it.deleteRecursively() }
         Log.i(TAG, "Local preference cache cleared")
     }
 

@@ -33,7 +33,7 @@
                 android:layout_height="24dp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_school"
-                app:tint="@color/red_primary" />
+                app:tint="@color/red_primary_dark" />
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Alert Content -->
@@ -66,7 +66,7 @@
                     android:layout_width="8dp"
                     android:layout_height="8dp"
                     android:background="@drawable/bg_category_badge"
-                    android:backgroundTint="@color/red_primary" />
+                    android:backgroundTint="@color/red_primary_dark" />
             </LinearLayout>
 
             <TextView

@@ -1,7 +1,28 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
 }
+
+val localProperties = Properties().apply {
+    val propertiesFile = rootProject.file("local.properties")
+    if (propertiesFile.exists()) propertiesFile.inputStream().use { load(it) }
+}
+val mapsApiKey = localProperties.getProperty("MAPS_API_KEY")
+    .orEmpty()
+    .ifBlank { providers.gradleProperty("MAPS_API_KEY").orNull.orEmpty() }
+    .ifBlank { System.getenv("MAPS_API_KEY").orEmpty() }
+    .replace("\\", "\\\\")
+    .replace("\"", "\\\"")
+val apiBaseUrl = localProperties.getProperty("API_BASE_URL")
+    .orEmpty()
+    .ifBlank { providers.gradleProperty("API_BASE_URL").orNull.orEmpty() }
+    .ifBlank { System.getenv("API_BASE_URL").orEmpty() }
+    .ifBlank { "http://10.0.2.2:8090/" }
+    .let { if (it.endsWith("/")) it else "$it/" }
+    .replace("\\", "\\\\")
+    .replace("\"", "\\\"")
 
 android {
     namespace = "com.example.campus_companion_prog"
@@ -13,6 +34,9 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+        manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
+        buildConfigField("String", "MAPS_API_KEY", "\"$mapsApiKey\"")
+        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -29,6 +53,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     buildFeatures {
+        buildConfig = true
         viewBinding = true
     }
 }
@@ -46,6 +71,7 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
     implementation(libs.okhttp)
+    implementation(libs.play.services.maps)
 
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)

@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.campus_companion_prog.R
 import com.example.campus_companion_prog.data.SavedEventItem
 import com.example.campus_companion_prog.databinding.ItemSavedOpportunityBinding
+import com.example.campus_companion_prog.ui.CampusImages
 
 class SavedEventAdapter(
     private val onOpen: (SavedEventItem) -> Unit,
@@ -24,6 +25,7 @@ class SavedEventAdapter(
     inner class VH(private val binding: ItemSavedOpportunityBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(item: SavedEventItem) {
             binding.tvOpportunityBadge.text = item.event.type.replace('_', ' ')
+            binding.ivOpportunityImage.setImageResource(CampusImages.forEvent(item.event))
             binding.tvOpportunityTitle.text = item.event.title
             binding.tvOpportunityDeadline.text =
                 binding.root.context.getString(R.string.starts_on, item.event.startDateTime.take(10))

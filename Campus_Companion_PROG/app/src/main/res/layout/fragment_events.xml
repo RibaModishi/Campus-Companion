@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F9FAFB"
+    android:background="@color/background_light"
     android:padding="20dp">
 
     <LinearLayout
@@ -12,21 +12,50 @@
         android:orientation="vertical">
 
         <!-- Header -->
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/events_opportunities"
-            android:textColor="#111827"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="@string/events_subtitle"
-            android:textColor="#6B7280"
-            android:textSize="13sp" />
+            <FrameLayout
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_category_badge">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/events_opportunities"
+                    android:src="@drawable/ic_events_vector"
+                    app:tint="@color/white" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/events_opportunities"
+                    android:textColor="@color/text_primary"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/events_subtitle"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
 
         <!-- Search Bar -->
         <LinearLayout
@@ -41,7 +70,7 @@
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:src="@drawable/ic_search"
-                app:tint="#9CA3AF" />
+                app:tint="@color/red_primary_dark" />
 
             <EditText
                 android:id="@+id/etSearchEvents"
@@ -51,8 +80,8 @@
                 android:background="@null"
                 android:hint="@string/search_events"
                 android:inputType="text"
-                android:textColor="#111827"
-                android:textColorHint="#9CA3AF"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
                 android:textSize="13sp" />
         </LinearLayout>
 
@@ -76,7 +105,7 @@
                     android:text="@string/filter_all"
                     android:textColor="#FFFFFF"
                     android:textSize="12sp"
-                    app:backgroundTint="@color/red_primary"
+                    app:backgroundTint="@color/red_primary_dark"
                     app:cornerRadius="20dp" />
 
                 <com.google.android.material.button.MaterialButton
@@ -86,7 +115,7 @@
                     android:layout_height="40dp"
                     android:layout_marginEnd="8dp"
                     android:text="@string/filter_social"
-                    android:textColor="#374151"
+                    android:textColor="@color/text_primary"
                     android:textSize="12sp"
                     app:cornerRadius="20dp"
                     app:strokeColor="#E5E7EB" />
@@ -98,7 +127,7 @@
                     android:layout_height="40dp"
                     android:layout_marginEnd="8dp"
                     android:text="@string/filter_school"
-                    android:textColor="#374151"
+                    android:textColor="@color/text_primary"
                     android:textSize="12sp"
                     app:cornerRadius="20dp"
                     app:strokeColor="#E5E7EB" />
@@ -109,7 +138,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="40dp"
                     android:text="@string/filter_opportunity"
-                    android:textColor="#374151"
+                    android:textColor="@color/text_primary"
                     android:textSize="12sp"
                     app:cornerRadius="20dp"
                     app:strokeColor="#E5E7EB" />

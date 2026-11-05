@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.campus_companion_prog.data.SavedLocationItem
 import com.example.campus_companion_prog.databinding.ItemSavedLocationBinding
+import com.example.campus_companion_prog.ui.CampusImages
 
 class SavedLocationAdapter(
     private val onOpen: (SavedLocationItem) -> Unit,
@@ -23,6 +24,7 @@ class SavedLocationAdapter(
     inner class VH(private val binding: ItemSavedLocationBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(item: SavedLocationItem) {
             binding.tvLocationBadge.text = item.location.category.replace('_', ' ')
+            binding.ivLocationImage.setImageResource(CampusImages.forLocation(item.location))
             binding.tvLocationTitle.text = item.location.name
             binding.tvLocationHours.text = item.location.openingHours
             binding.root.setOnClickListener { onOpen(item) }

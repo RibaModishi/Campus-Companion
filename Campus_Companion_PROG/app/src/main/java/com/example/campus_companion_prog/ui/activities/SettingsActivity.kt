@@ -1,10 +1,15 @@
 package com.example.campus_companion_prog.ui.activities
 
 import android.content.Intent
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -29,6 +34,18 @@ class SettingsActivity : LocalizedActivity() {
 
     /** Avoid firing switch listeners while we hydrate UI from disk/API. */
     private var suppressSwitchCallbacks = false
+
+    private val requestNotificationPermission = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        localPreferences.pushNotificationsEnabled = granted
+        binding.switchPushNotifications.isChecked = granted
+        Toast.makeText(
+            this,
+            if (granted) getString(R.string.push_enabled) else getString(R.string.push_permission_denied),
+            Toast.LENGTH_SHORT
+        ).show()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -63,6 +80,12 @@ class SettingsActivity : LocalizedActivity() {
 
         binding.switchPushNotifications.setOnCheckedChangeListener { _, isChecked ->
             if (suppressSwitchCallbacks) return@setOnCheckedChangeListener
+            if (isChecked && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+            ) {
+                requestNotificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                return@setOnCheckedChangeListener
+            }
             localPreferences.pushNotificationsEnabled = isChecked
             Toast.makeText(
                 this,
@@ -106,10 +129,6 @@ class SettingsActivity : LocalizedActivity() {
 
         binding.btnClearCache.setOnClickListener {
             localPreferences.clearLocalCache()
-            suppressSwitchCallbacks = true
-            binding.switchPushNotifications.isChecked = true
-            binding.switchBiometric.isChecked = false
-            suppressSwitchCallbacks = false
             Toast.makeText(this, getString(R.string.cache_cleared), Toast.LENGTH_SHORT).show()
         }
 
@@ -122,7 +141,7 @@ class SettingsActivity : LocalizedActivity() {
         lifecycleScope.launch {
             authRepository.getProfile()
                 .onSuccess { profile ->
-                    Log.i(TAG, "Loaded settings profile name=${profile.name} lang=${profile.preferredLanguage}")
+                    Log.i(TAG, "Loaded settings profile language=${profile.preferredLanguage}")
                     binding.tvAccountName.text = profile.name
                     binding.tvAccountEmail.text = profile.email
                     binding.tvAccountInitials.text = initialsFor(profile.name)

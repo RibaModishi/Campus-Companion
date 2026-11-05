@@ -1,6 +1,7 @@
 package com.example.campus_companion_prog.api
 
 import android.util.Log
+import com.example.campus_companion_prog.BuildConfig
 import com.google.android.gms.tasks.Tasks
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
@@ -17,10 +18,8 @@ import java.util.concurrent.TimeUnit
 /**
  * Builds the Retrofit client used to talk to the Campus Companion API.
  *
- * BASE_URL:
- *  - Emulator → host machine: http://10.0.2.2:8090/
- *  - Physical phone (same Wi-Fi): http://<pc-lan-ip>:8090/
- *  - Deployed API: swap for the HTTPS Cloud Run / Render URL
+ * API_BASE_URL defaults to the emulator host address and can be overridden
+ * from local.properties, Gradle properties, or the environment.
  *
  * Source: docs/android-integration/RetrofitClient.kt (Khumo handover kit).
  */
@@ -28,8 +27,8 @@ object RetrofitClient {
 
     private const val TAG = "RetrofitClient"
 
-    /** Emulator-friendly default — change when testing on a physical device. */
-    private const val BASE_URL = "http://10.0.2.2:8090/"
+    /** Override with API_BASE_URL in local.properties, Gradle properties, or the environment. */
+    private val baseUrl = BuildConfig.API_BASE_URL
 
     private const val TOKEN_TIMEOUT_SECONDS = 12L
 
@@ -44,7 +43,7 @@ object RetrofitClient {
         val user = FirebaseAuth.getInstance().currentUser
         val token = user?.let { firebaseIdToken(it) }
         val request = if (token != null) {
-            Log.d(TAG, "Attaching Bearer token for uid=${user.uid}")
+            Log.d(TAG, "Attaching Firebase Bearer token")
             chain.request().newBuilder()
                 .header("Authorization", "Bearer $token")
                 .build()
@@ -80,9 +79,9 @@ object RetrofitClient {
         .build()
 
     val api: CampusCompanionApi by lazy {
-        Log.i(TAG, "Creating Retrofit client baseUrl=$BASE_URL")
+        Log.i(TAG, "Creating Retrofit client")
         Retrofit.Builder()
-            .baseUrl(BASE_URL)
+            .baseUrl(baseUrl)
             .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()

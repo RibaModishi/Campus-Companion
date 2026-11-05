@@ -11,6 +11,7 @@ import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.campus_companion_prog.R
 import com.example.campus_companion_prog.api.EventOrOpportunity
 import com.example.campus_companion_prog.data.CampusRepository
 import com.example.campus_companion_prog.databinding.FragmentEventsBinding
@@ -64,7 +65,7 @@ class EventsFragment : Fragment() {
             val warningsResult = repository.getEventWeatherWarnings()
 
             eventsResult.onFailure { error ->
-                Toast.makeText(requireContext(), error.message ?: "Could not load events", Toast.LENGTH_LONG).show()
+                Toast.makeText(requireContext(), error.message ?: getString(R.string.could_not_load), Toast.LENGTH_LONG).show()
                 return@launch
             }
             allEvents = eventsResult.getOrThrow().orEmpty()

@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
+import com.example.campus_companion_prog.R
 import com.example.campus_companion_prog.data.AuthRepository
 import com.example.campus_companion_prog.databinding.ActivityCreateAccountBinding
 import kotlinx.coroutines.launch
@@ -22,6 +23,8 @@ class CreateAccountActivity : LocalizedActivity() {
         binding = ActivityCreateAccountBinding.inflate(layoutInflater)
         setContentView(binding.root)
         Log.d(TAG, "onCreate")
+
+        window.statusBarColor = getColor(R.color.sign_in_status_bar)
 
         binding.btnBack.setOnClickListener {
             startActivity(Intent(this, LaunchActivity::class.java))
@@ -49,10 +52,10 @@ class CreateAccountActivity : LocalizedActivity() {
             setLoading(false)
 
             result.onSuccess { profile ->
-                Log.i(TAG, "Account created for ${profile.name}")
+                Log.i(TAG, "Account created")
                 Toast.makeText(
                     this@CreateAccountActivity,
-                    "Welcome, ${profile.name}",
+                    getString(R.string.welcome_new_account, profile.name),
                     Toast.LENGTH_SHORT
                 ).show()
                 startActivity(Intent(this@CreateAccountActivity, MainActivity::class.java))
@@ -70,7 +73,11 @@ class CreateAccountActivity : LocalizedActivity() {
 
     private fun setLoading(loading: Boolean) {
         binding.btnCreateAccount.isEnabled = !loading
-        binding.btnCreateAccount.text = if (loading) "Creating…" else "Create Account"
+        binding.btnCreateAccount.text = if (loading) {
+            getString(R.string.creating_account)
+        } else {
+            getString(R.string.create_account)
+        }
         binding.etFullName.isEnabled = !loading
         binding.etStudentEmail.isEnabled = !loading
         binding.etPassword.isEnabled = !loading

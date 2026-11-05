@@ -28,10 +28,16 @@ class SignInActivity : LocalizedActivity() {
         binding = ActivitySignInBinding.inflate(layoutInflater)
         localPreferences = LocalPreferences(this)
         setContentView(binding.root)
+        window.statusBarColor = getColor(R.color.sign_in_status_bar)
         Log.d(TAG, "onCreate — signedIn=${authRepository.isSignedIn()}")
 
         binding.btnBack.setOnClickListener {
             startActivity(Intent(this, LaunchActivity::class.java))
+            finish()
+        }
+
+        binding.tvNewHereHint.setOnClickListener {
+            startActivity(Intent(this, CreateAccountActivity::class.java))
             finish()
         }
 
@@ -48,7 +54,7 @@ class SignInActivity : LocalizedActivity() {
             BiometricHelper.prompt(
                 activity = this,
                 title = getString(R.string.biometric_login),
-                subtitle = "Unlock with biometrics",
+                subtitle = getString(R.string.unlock_with_biometrics),
                 onSuccess = {
                     startActivity(Intent(this, MainActivity::class.java))
                     finish()
@@ -70,7 +76,7 @@ class SignInActivity : LocalizedActivity() {
             setLoading(false)
 
             result.onSuccess { profile ->
-                Log.i(TAG, "Sign-in success profile=${profile.uid}")
+                Log.i(TAG, "Sign-in completed")
                 Toast.makeText(
                     this@SignInActivity,
                     getString(R.string.welcome_back, profile.name),

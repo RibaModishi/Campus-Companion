@@ -28,12 +28,11 @@
 
             <ImageView
                 android:id="@+id/ivOpportunityImage"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_gravity="center"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
                 android:importantForAccessibility="no"
-                android:src="@drawable/ic_events_vector"
-                app:tint="@color/red_primary" />
+                android:scaleType="centerCrop"
+                android:src="@drawable/campus_workshop" />
         </FrameLayout>
 
         <LinearLayout
@@ -62,7 +61,7 @@
                 android:layout_marginTop="4dp"
                 android:ellipsize="end"
                 android:maxLines="2"
-                android:textColor="#111827"
+                android:textColor="@color/text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 tools:text="ABSA Graduate Bursary 2025" />
@@ -72,7 +71,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:textColor="#6B7280"
+                android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 tools:text="Starts 2026-10-05" />
         </LinearLayout>
@@ -86,7 +85,7 @@
             android:padding="8dp"
             android:scaleType="centerInside"
             android:src="@drawable/ic_bookmark_filled_vector"
-            app:tint="@color/red_primary" />
+            app:tint="@color/brand_primary" />
 
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

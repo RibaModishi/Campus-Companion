@@ -12,14 +12,14 @@
         android:id="@+id/mainRootLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#F9FAFB">
+        android:background="@color/background_light">
 
         <!-- Glossy Header Bar -->
         <LinearLayout
             android:id="@+id/topHeaderBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_red_gradient"
+            android:background="@drawable/bg_gloss_red_header"
             android:elevation="4dp"
             android:orientation="vertical">
 
@@ -39,7 +39,7 @@
                     android:focusable="true"
                     android:padding="8dp"
                     android:src="@drawable/ic_filter_list"
-                    app:tint="#111827" />
+                    app:tint="@color/white" />
 
                 <TextView
                     android:id="@+id/tvAppHeaderTitle"
@@ -47,7 +47,7 @@
                     android:layout_height="wrap_content"
                     android:layout_centerInParent="true"
                     android:text="@string/app_name"
-                    android:textColor="#111827"
+                    android:textColor="@color/white"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -62,7 +62,7 @@
                     android:focusable="true"
                     android:padding="8dp"
                     android:src="@drawable/ic_arrow_back"
-                    app:tint="#111827" />
+                    app:tint="@color/white" />
             </RelativeLayout>
         </LinearLayout>
 
@@ -82,10 +82,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:background="@drawable/bg_red_gradient"
+            android:background="@color/white"
             android:elevation="12dp"
-            app:itemIconTint="#111827"
-            app:itemTextColor="#111827"
+            app:itemIconTint="@color/nav_item_tint"
+            app:itemTextColor="@color/nav_item_tint"
             app:labelVisibilityMode="labeled"
             app:menu="@menu/bottom_nav_menu" />
 
