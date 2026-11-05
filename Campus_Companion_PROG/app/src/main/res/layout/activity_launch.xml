@@ -21,12 +21,13 @@
             android:layout_height="64dp"
             android:background="@drawable/bg_white_card">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
                 android:layout_gravity="center"
-                android:text="🎓"
-                android:textSize="32sp" />
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/ic_school"
+                app:tint="@color/red_primary" />
         </FrameLayout>
 
         <TextView
@@ -69,12 +70,14 @@
             android:orientation="horizontal"
             android:padding="16dp">
 
-            <TextView
+            <ImageView
                 android:layout_width="32dp"
                 android:layout_height="32dp"
-                android:gravity="center"
-                android:text="🗺️"
-                android:textSize="22sp" />
+                android:background="@drawable/bg_icon_badge"
+                android:contentDescription="@string/campus_navigator"
+                android:padding="6dp"
+                android:src="@drawable/ic_map_vector"
+                app:tint="@color/red_primary" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -109,12 +112,14 @@
             android:orientation="horizontal"
             android:padding="16dp">
 
-            <TextView
+            <ImageView
                 android:layout_width="32dp"
                 android:layout_height="32dp"
-                android:gravity="center"
-                android:text="📅"
-                android:textSize="22sp" />
+                android:background="@drawable/bg_icon_badge"
+                android:contentDescription="@string/events_opportunities"
+                android:padding="6dp"
+                android:src="@drawable/ic_events_vector"
+                app:tint="@color/red_primary" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -148,12 +153,14 @@
             android:orientation="horizontal"
             android:padding="16dp">
 
-            <TextView
+            <ImageView
                 android:layout_width="32dp"
                 android:layout_height="32dp"
-                android:gravity="center"
-                android:text="❤️"
-                android:textSize="22sp" />
+                android:background="@drawable/bg_icon_badge"
+                android:contentDescription="@string/launch_saved_title"
+                android:padding="6dp"
+                android:src="@drawable/ic_bookmark_filled_vector"
+                app:tint="@color/red_primary" />
 
             <LinearLayout
                 android:layout_width="match_parent"

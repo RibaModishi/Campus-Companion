@@ -180,11 +180,11 @@ class HomeFragment : Fragment() {
 
     private fun getDynamicGreeting(): String {
         return when (Calendar.getInstance()[Calendar.HOUR_OF_DAY]) {
-            in 5..11 -> "Good morning 👋"
-            12 -> "Good noon ☀️"
-            in 13..17 -> "Good afternoon ☀️"
-            in 18..22 -> "Good evening 🌙"
-            else -> "Good night 🌙"
+            in 5..11 -> "Good morning"
+            12 -> "Good noon"
+            in 13..17 -> "Good afternoon"
+            in 18..22 -> "Good evening"
+            else -> "Good night"
         }
     }
 

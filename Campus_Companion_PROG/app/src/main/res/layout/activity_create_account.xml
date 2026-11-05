@@ -33,12 +33,13 @@
                 android:layout_marginStart="12dp"
                 android:background="@drawable/bg_translucent_icon">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
                     android:layout_gravity="center"
-                    android:text="✨"
-                    android:textSize="26sp" />
+                    android:contentDescription="@string/create_account"
+                    android:src="@drawable/ic_person"
+                    app:tint="#FFFFFF" />
             </FrameLayout>
         </LinearLayout>
 

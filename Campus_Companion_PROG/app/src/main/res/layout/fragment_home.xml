@@ -108,11 +108,14 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="🗺️"
-                    android:textSize="20sp" />
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_icon_badge"
+                    android:contentDescription="@string/open_spaces"
+                    android:padding="7dp"
+                    android:src="@drawable/ic_map_vector"
+                    app:tint="@color/red_primary" />
 
                 <TextView
                     android:id="@+id/tvOpenSpacesCount"
@@ -145,11 +148,14 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="📅"
-                    android:textSize="20sp" />
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_icon_badge"
+                    android:contentDescription="@string/new_events"
+                    android:padding="7dp"
+                    android:src="@drawable/ic_events_vector"
+                    app:tint="@color/red_primary" />
 
                 <TextView
                     android:id="@+id/tvNewEventsCount"
@@ -182,11 +188,14 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="❤️"
-                    android:textSize="20sp" />
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_icon_badge"
+                    android:contentDescription="@string/saved_items"
+                    android:padding="7dp"
+                    android:src="@drawable/ic_bookmark_filled_vector"
+                    app:tint="@color/red_primary" />
 
                 <TextView
                     android:id="@+id/tvSavedItemsCount"

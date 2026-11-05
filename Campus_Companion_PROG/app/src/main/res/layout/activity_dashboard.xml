@@ -28,7 +28,7 @@
                     android:id="@+id/tvGreeting"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Good morning 👋"
+                    android:text="Good morning"
                     android:textColor="#6B7280"
                     android:textSize="13sp" />
 
