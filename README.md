@@ -276,13 +276,13 @@ Git is used to keep the Android app, backend API, documentation, and CI changes 
 
 ## GitHub Actions Automation
 
-The workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs when code is pushed or a pull request targets `main`, `master`, or `develop`. It can also be started manually.
+The workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and pull request, and can also be started manually. It runs the Ktor API unit tests and the Android unit tests, then builds a debug APK.
 
 ```mermaid
 flowchart TD
     Event[Push / Pull request / Manual run] --> Checkout[Checkout repository]
-    Checkout --> Backend[Backend job<br/>JDK 17 + Gradle]
-    Checkout --> Android[Android job<br/>JDK 17 + Android SDK + Gradle]
+    Checkout --> Backend[Backend job<br/>JDK 21 + Gradle]
+    Checkout --> Android[Android job<br/>JDK 21 + Android SDK + Gradle]
     Backend --> BackendTest[./gradlew test]
     Android --> AndroidTest[./gradlew testDebugUnitTest]
     AndroidTest --> APK[./gradlew assembleDebug]
