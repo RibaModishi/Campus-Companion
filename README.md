@@ -183,23 +183,6 @@ flowchart TB
 - **External service:** OpenWeather API.
 - **Automation:** Gradle and GitHub Actions.
 
-## Backend and API Architecture
-
-The Ktor API serves user profiles, events, locations, favourites, weather, and health information as JSON.
-
-| Method | Endpoint | Description | Auth |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/health` | Server health and Firebase diagnostics | No |
-| `GET` | `/api/events` | Upcoming campus events | No |
-| `GET` | `/api/events/{id}` | Event details | No |
-| `GET` | `/api/locations` | Campus map markers | No |
-| `GET`, `POST`, `DELETE` | `/api/favourites` | Saved items | Bearer |
-| `POST` | `/api/favourites/sync` | Replay queued favourite actions | Bearer |
-| `GET` | `/api/users/me` | Signed-in profile | Bearer |
-| `PUT` | `/api/users/me/settings` | Update preferences | Bearer |
-| `GET` | `/api/weather` | Weather data for recommendations | No |
-
-Full endpoint details are available in [`docs/API_DOCUMENTATION.md`](docs/API_DOCUMENTATION.md).
 
 ## Android Frontend Architecture
 
@@ -226,28 +209,6 @@ The authentication screens use Firebase Auth. Retrofit attaches the Firebase ID 
 
 ---
 
-## Repository Structure
-
-```text
-.
-├── .github/workflows/ci.yml                   # GitHub Actions CI
-├── Campus_Companion_PROG/                     # Android application
-│   ├── app/src/main/java/ … /res/
-│   ├── build.gradle.kts
-│   └── gradlew
-├── src/main/kotlin/com/campuscompanion/api/   # Ktor API
-│   ├── Application.kt
-│   ├── config/  plugins/  models/
-│   ├── repositories/  routes/  services/  data/
-├── src/test/kotlin/…                          # Backend tests
-├── docs/                                      # API, handover, screenshots, evidence
-├── postman/                                   # API collection
-├── build.gradle.kts
-├── gradlew
-└── README.md
-```
-
----
 
 ## Offline Capability and Synchronisation
 
