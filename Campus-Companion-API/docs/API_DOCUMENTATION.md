@@ -162,20 +162,34 @@ referenced item was deleted server-side while offline) is reported with
 |--------|----------------------------------------------------|--------|---------|
 | GET    | `/api/recommendations/weather`                      | Public | Current weather + campus locations suited to it. |
 | GET    | `/api/recommendations/weather?mockCondition=RAIN`   | Public | Force a condition for demoing/testing without a real weather key. |
+| GET    | `/api/recommendations/events-weather`               | Public | Per-event outdoor weather warnings for the Events list. |
+| GET    | `/api/recommendations/events-weather?mockCondition=RAIN` | Public | Same, with a forced condition for demos/tests. |
 
 ```json
-// 200 Response
+// GET /api/recommendations/weather — 200 Response
 {
   "condition": "RAIN",
   "temperatureCelsius": 18.0,
   "message": "Rain is expected (...). Indoor study spaces and libraries are recommended.",
   "recommendedLocationIds": ["loc1", "loc2"],
-  "recommendedLocations": [ /* full CampusLocation objects */ ]
+  "recommendedLocations": [ /* full CampusLocation objects */ ],
+  "allLocationsWithStatus": [ /* locationId + status enum */ ]
 }
 ```
-`condition` is one of `RAIN`, `HOT`, `COLD`, `WIND`, `CLEAR`. This endpoint calls
-OpenWeather when `OPENWEATHER_API_KEY` is set; otherwise it returns a clearly-labelled
-mock reading so it stays testable before a real key is obtained. **This first cut of the
+
+```json
+// GET /api/recommendations/events-weather — 200 Response (array)
+[
+  { "eventId": "evt1", "warning": "Rain expected — bring an umbrella." },
+  { "eventId": "evt2", "warning": null }
+]
+```
+
+`warning` is non-null only for **outdoor** events when the current (or mocked) condition warrants a message. Indoor events return `"warning": null`.
+
+`condition` is one of `RAIN`, `HOT`, `COLD`, `WIND`, `CLEAR`. Weather endpoints call
+OpenWeather when `OPENWEATHER_API_KEY` is set; otherwise they return a clearly-labelled
+mock reading so they stay testable before a real key is obtained. **This first cut of the
 scoring rule (`suitableFor()` in `RecommendationRoutes.kt`) is intentionally simple —
 Riba owns refining it further per the team's role split.**
 
@@ -192,4 +206,5 @@ Riba owns refining it further per the team's role split.**
 
 A ready-to-import Postman collection covering every endpoint above (success cases +
 400/401/403/404 failure cases) lives at [`postman/CampusCompanion.postman_collection.json`](../postman/CampusCompanion.postman_collection.json).
-See the main [README](../README.md#testing-the-api) for how to run it and capture screenshots.
+
+Sample JSON responses (including `events-weather`) are under [`evidence/`](evidence/). Capture Postman / browser PNGs into [`screenshots/`](screenshots/). Demo script: [`DEMO_VIDEO_CHECKLIST.md`](DEMO_VIDEO_CHECKLIST.md). Root monorepo README: [`../../README.md`](../../README.md).

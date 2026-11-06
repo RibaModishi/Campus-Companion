@@ -201,6 +201,18 @@
         {
           "name": "GET /api/recommendations/weather?mockCondition=CLEAR",
           "request": { "method": "GET", "url": "{{baseUrl}}/api/recommendations/weather?mockCondition=CLEAR" }
+        },
+        {
+          "name": "GET /api/recommendations/events-weather (live)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/recommendations/events-weather" }
+        },
+        {
+          "name": "GET /api/recommendations/events-weather?mockCondition=RAIN",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/recommendations/events-weather?mockCondition=RAIN" }
+        },
+        {
+          "name": "GET /api/recommendations/events-weather?mockCondition=CLEAR",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/recommendations/events-weather?mockCondition=CLEAR" }
         }
       ]
     }

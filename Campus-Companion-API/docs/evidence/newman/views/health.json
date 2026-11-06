@@ -1,0 +1,6 @@
+{
+    "status": "ok",
+    "firebaseReady": true,
+    "firebaseProjectId": "campus-companion-d4052",
+    "detail": "Firebase Admin SDK initialised for project 'campus-companion-d4052'"
+}

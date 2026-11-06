@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Postman - GET http://127.0.0.1:8090/api/locations</title>
+<style>
+  body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#1e1e1e;color:#e0e0e0}
+  .top{background:#212121;border-bottom:1px solid #333;padding:12px 20px;display:flex;align-items:center;gap:12px}
+  .logo{color:#ff6c37;font-weight:700;font-size:18px}
+  .badge{background:#212121;border:1px solid #444;border-radius:4px;padding:4px 8px;color:#aaa;font-size:12px}
+  .wrap{padding:20px 24px}
+  .row{display:flex;gap:8px;align-items:center;margin-bottom:16px}
+  .method{background:#403294;color:#fff;font-weight:700;padding:8px 12px;border-radius:4px;font-size:13px}
+  .url{flex:1;background:#2a2a2a;border:1px solid #444;border-radius:4px;padding:10px 12px;font-family:Consolas,monospace;font-size:13px}
+  .send{background:#ff6c37;color:#fff;border:0;border-radius:4px;padding:10px 18px;font-weight:600}
+  .tabs{display:flex;gap:16px;border-bottom:1px solid #333;margin:8px 0 12px;padding-bottom:8px;color:#999;font-size:13px}
+  .tabs .on{color:#fff;border-bottom:2px solid #ff6c37;padding-bottom:6px}
+  .status{color:#10b981;font-weight:600;margin:8px 0;font-family:Consolas,monospace}
+  pre{background:#111;border:1px solid #333;border-radius:6px;padding:16px;overflow:auto;max-height:360px;font-size:12px;line-height:1.45;white-space:pre-wrap}
+  .meta{color:#888;font-size:12px;margin-bottom:8px}
+</style></head><body>
+<div class="top"><div class="logo">Postman</div><div class="badge">Campus Companion API</div><div class="badge">Locations</div></div>
+<div class="wrap">
+  <div class="row"><div class="method">GET</div><div class="url">http://127.0.0.1:8090/api/locations</div><button class="send">Send</button></div>
+  <div class="tabs"><span class="on">Body</span><span>Cookies</span><span>Headers</span><span>Test Results</span></div>
+  <div class="status">Status: 200 OK</div>
+  <div class="meta">Live capture from newman/curl against http://127.0.0.1:8090 — 2026-11-06 11:30</div>
+  <pre>[
+    {
+        &quot;id&quot;:  &quot;KRi6s7IdkfNACSuXpewX&quot;,
+        &quot;name&quot;:  &quot;Lecture Venue LT1&quot;,
+        &quot;category&quot;:  &quot;LECTURE_VENUE&quot;,
+        &quot;description&quot;:  &quot;300-seat tiered lecture theatre, primary venue for first-year modules.&quot;,
+        &quot;latitude&quot;:  -29.8605,
+        &quot;longitude&quot;:  31.024,
+        &quot;openingHours&quot;:  &quot;Mon-Fri 07:00-18:00&quot;,
+        &quot;isIndoor&quot;:  true,
+        &quot;isCovered&quot;:  true,
+        &quot;hasAirConditioning&quot;:  true,
+        &quot;hasWifi&quot;:  true,
+        &quot;quietLevel&quot;:  4,
+        &quot;createdAt&quot;:  1789751527407
+    },
+    {
+        &quot;id&quot;:  &quot;MBQwW63MQEkW0arkPRtO&quot;,
+        &quot;name&quot;:  &quot;Student Support \u0026 Wellness Office&quot;,
+        &quot;category&quot;:  &quot;STUDENT_SUPPORT&quot;,
+        &quot;description&quot;:  &quot;Academic advising, counselling and financial aid queries.&quot;,
+        &quot;latitude&quot;:  -29.8593,
+        &quot;longitude&quot;:  31.0227,
+        &quot;openingHours&quot;:  &quot;Mon-Fri 08:30-16:30&quot;,
+        &quot;isIndoor&quot;:  true,
+        &quot;isCovered&quot;:  true,
+        &quot;hasAirConditioning&quot;:  true,
+        &quot;hasWifi&quot;:  true,
+        &quot;quietLevel&quot;:  4,
+        &quot;createdAt&quot;:  1789751527193
+    }
+]
+</pre>
+</div></body></html>

@@ -1,0 +1,27 @@
+{
+  "condition": "RAIN",
+  "temperatureCelsius": 18.0,
+  "message": "Rain is expected (light rain). Indoor study spaces and libraries are recommended.",
+  "recommendedLocationIds": ["sample-location-id"],
+  "recommendedLocations": [],
+  "allLocationsWithStatus": [
+    {
+      "location": {
+        "id": "sample-location-id",
+        "name": "Main Library",
+        "category": "STUDY_SPACE",
+        "description": "Quiet study floors with Wi-Fi.",
+        "latitude": -26.1929,
+        "longitude": 28.0305,
+        "openingHours": "08:00-22:00",
+        "isIndoor": true,
+        "isCovered": true,
+        "hasAirConditioning": true,
+        "hasWifi": true,
+        "quietLevel": 4,
+        "createdAt": 1730000000000
+      },
+      "status": "RECOMMENDED"
+    }
+  ]
+}

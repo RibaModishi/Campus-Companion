@@ -43,11 +43,18 @@ The project consists of an Android client and a Kotlin/Ktor REST API. Firebase A
 
 ## Additional evidence is available
 
-Video Demo: [https://youtu.be/P7ZJTaKgDWU]
+**Own API (marker focus):** campus data is served by the Ktor module in [`Campus-Companion-API/`](Campus-Companion-API/). Firebase Auth is identity only; Firestore is server-side via the API.
 
-API Documentation: [`docs/API_DOCUMENTATION.md`](docs/API_DOCUMENTATION.md)
-
-Handover Doc: [`docs/HANDOVER.md`](docs/HANDOVER.md).
+| Evidence | Link |
+| :--- | :--- |
+| API-first demo script (3–5 min, physical phone) | [`Campus-Companion-API/docs/DEMO_VIDEO_CHECKLIST.md`](Campus-Companion-API/docs/DEMO_VIDEO_CHECKLIST.md) |
+| Video demo (unlisted) | [https://youtu.be/P7ZJTaKgDWU](https://youtu.be/P7ZJTaKgDWU) — **re-record using the API-first script** if the current cut is long / Auth-heavy |
+| API documentation | [`Campus-Companion-API/docs/API_DOCUMENTATION.md`](Campus-Companion-API/docs/API_DOCUMENTATION.md) |
+| Postman collection | [`Campus-Companion-API/postman/CampusCompanion.postman_collection.json`](Campus-Companion-API/postman/CampusCompanion.postman_collection.json) |
+| API evidence (`/health`, sample responses) | [`Campus-Companion-API/docs/evidence/`](Campus-Companion-API/docs/evidence/) |
+| Screenshots (app + API tooling) | [`Campus-Companion-API/docs/screenshots/`](Campus-Companion-API/docs/screenshots/) |
+| Handover | [`Campus-Companion-API/docs/HANDOVER.md`](Campus-Companion-API/docs/HANDOVER.md) |
+| Phone `API_BASE_URL` setup | [`Campus_Companion_PROG/local.properties.example`](Campus_Companion_PROG/local.properties.example) |
 
 ---
 
@@ -275,7 +282,11 @@ For the Ktor API, save the Firebase service-account key as `firebase-service-acc
 
 ## Running Locally
 
+Run commands from **`Campus-Companion-API/`** (the Ktor module):
+
 ```bash
+cd Campus-Companion-API
+
 # macOS/Linux
 ./gradlew run
 
@@ -285,25 +296,49 @@ For the Ktor API, save the Firebase service-account key as `firebase-service-acc
 # Seed sample locations and events
 ./gradlew seed
 
-# Health check
+# Health check — proves your own API is up
 curl http://localhost:8090/health
 ```
 
-The default API address is `http://localhost:8090`. For backend-only testing, `AUTH_ENABLED=false` can be used with the documented debug UID option. Authentication should remain enabled for demonstrations and deployments.
+Default API address: `http://localhost:8090`.
 
-To test the API manually, import [`postman/CampusCompanion.postman_collection.json`](postman/CampusCompanion.postman_collection.json), set `baseUrl` and `idToken`, and run both successful and failure-case requests.
+### Physical phone → API (Part 2 demo)
+
+1. Keep the API running on the PC.
+2. Copy [`Campus_Companion_PROG/local.properties.example`](Campus_Companion_PROG/local.properties.example) to `Campus_Companion_PROG/local.properties`.
+3. Set `API_BASE_URL=http://<PC_WIFI_IPV4>:8090/` (not `10.0.2.2`).
+4. Rebuild and install on a **physical phone** on the same Wi‑Fi.
+5. Follow [`Campus-Companion-API/docs/DEMO_VIDEO_CHECKLIST.md`](Campus-Companion-API/docs/DEMO_VIDEO_CHECKLIST.md) — lead with `/health` or Postman, then Navigate / Events / Saved.
+
+For backend-only testing, `AUTH_ENABLED=false` can be used with the documented debug UID option. Keep authentication enabled for demonstrations and deployments.
+
+Manual API tests: import [`Campus-Companion-API/postman/CampusCompanion.postman_collection.json`](Campus-Companion-API/postman/CampusCompanion.postman_collection.json), set `baseUrl` and `idToken`, and run success plus failure cases. Capture Postman screenshots into [`Campus-Companion-API/docs/screenshots/`](Campus-Companion-API/docs/screenshots/).
 
 ## Screenshots and Evidence
 
+### Own API evidence (show these to markers)
+
+| Evidence | Preview | Description |
+| :--- | :---: | :--- |
+| Health (live browser) | <img width="480" alt="GET /health live" src="Campus-Companion-API/docs/screenshots/api-health-live.png" /> | Live `GET /health` from the running Ktor process |
+| Health (annotated) | <img width="480" alt="GET /health" src="Campus-Companion-API/docs/screenshots/api-health-browser.png" /> | Annotated `GET /health` panel for README clarity |
+| Postman Health | <img width="480" alt="Postman health" src="Campus-Companion-API/docs/screenshots/postman-health-200.png" /> | Live `GET /health` → **200 OK** (`status: ok`) |
+| Postman Locations | <img width="480" alt="Postman locations" src="Campus-Companion-API/docs/screenshots/postman-locations-200.png" /> | Live `GET /api/locations` → **200 OK** (feeds Navigate) |
+| Postman events-weather | <img width="480" alt="events-weather" src="Campus-Companion-API/docs/screenshots/postman-events-weather-200.png" /> | Live `GET /api/recommendations/events-weather?mockCondition=RAIN` → **200 OK** |
+| Newman collection run | <img width="720" alt="Newman summary" src="Campus-Companion-API/docs/screenshots/newman-collection-summary.png" /> | Full collection run: **25 requests, 0 failed tests** |
+| JSON samples | [`Campus-Companion-API/docs/evidence/`](Campus-Companion-API/docs/evidence/) | Sample bodies + live response JSON under `evidence/newman/views/` |
+
+### App UI evidence (data from your API)
+
 | Feature | Evidence | Description |
-| :--- | :--- | :--- |
-| Authentication | <img width="360" alt="Sign In" src="https://github.com/user-attachments/assets/06b7f5ae-dcf5-4e78-a6cd-80ab1d1d7e22" />| Firebase Auth sign-in and account creation |
-| Profile | <img width="360" alt="Profile" src="https://github.com/user-attachments/assets/d55fa015-856d-4cf1-9e40-9ff0e952d450" /> | Profile and preferences |
-| Campus Navigator | <img width="385" height="863" alt="image" src="https://github.com/user-attachments/assets/71d55ba9-36f9-4167-8a49-9f99136b2bd4" />| Locations and weather-aware markers |
-| Events | <img width="360" alt="Events" src="docs/screenshots/events.png" /> | Events with outdoor weather context |
-| Saved Items | <img width="360" alt="Saved Items" src="docs/screenshots/saved-items.png" /> | Saved items and offline support |
-| Settings | <img width="360" alt="Settings" src="https://github.com/user-attachments/assets/dd72c00b-643c-434b-8e14-859d6915d1ce" />| Language, biometrics, and notifications |
-| CI | <img width="1505" height="932" alt="image" src="https://github.com/user-attachments/assets/ae27f6b9-cbe8-4652-947e-b59d17192f53" /> | Successful backend and Android workflow |
+| :--- | :---: | :--- |
+| Authentication | <img width="360" alt="Sign In" src="https://github.com/user-attachments/assets/06b7f5ae-dcf5-4e78-a6cd-80ab1d1d7e22" /> | Firebase Auth (identity); profile syncs via **your API** |
+| Profile | <img width="360" alt="Profile" src="https://github.com/user-attachments/assets/d55fa015-856d-4cf1-9e40-9ff0e952d450" /> | Profile from `GET /api/users/me` |
+| Campus Navigator | <img width="360" alt="Navigator" src="Campus-Companion-API/docs/screenshots/campus-navigator.png" /> | Locations from `GET /api/locations` |
+| Events | <img width="360" alt="Events" src="Campus-Companion-API/docs/screenshots/events.png" /> | Events from `GET /api/events` |
+| Saved Items | <img width="360" alt="Saved" src="Campus-Companion-API/docs/screenshots/saved-items.png" /> | Favourites via authenticated API |
+| Settings | <img width="360" alt="Settings" src="https://github.com/user-attachments/assets/dd72c00b-643c-434b-8e14-859d6915d1ce" /> | Language / biometrics; settings via API |
+| CI | <img width="720" alt="CI" src="Campus-Companion-API/docs/screenshots/ci-green.png" /> | Backend + Android workflow green |
 
 
 ## Team Responsibilities

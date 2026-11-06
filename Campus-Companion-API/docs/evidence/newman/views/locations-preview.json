@@ -1,0 +1,32 @@
+﻿[
+    {
+        "id":  "KRi6s7IdkfNACSuXpewX",
+        "name":  "Lecture Venue LT1",
+        "category":  "LECTURE_VENUE",
+        "description":  "300-seat tiered lecture theatre, primary venue for first-year modules.",
+        "latitude":  -29.8605,
+        "longitude":  31.024,
+        "openingHours":  "Mon-Fri 07:00-18:00",
+        "isIndoor":  true,
+        "isCovered":  true,
+        "hasAirConditioning":  true,
+        "hasWifi":  true,
+        "quietLevel":  4,
+        "createdAt":  1789751527407
+    },
+    {
+        "id":  "MBQwW63MQEkW0arkPRtO",
+        "name":  "Student Support \u0026 Wellness Office",
+        "category":  "STUDENT_SUPPORT",
+        "description":  "Academic advising, counselling and financial aid queries.",
+        "latitude":  -29.8593,
+        "longitude":  31.0227,
+        "openingHours":  "Mon-Fri 08:30-16:30",
+        "isIndoor":  true,
+        "isCovered":  true,
+        "hasAirConditioning":  true,
+        "hasWifi":  true,
+        "quietLevel":  4,
+        "createdAt":  1789751527193
+    }
+]
