@@ -34,12 +34,22 @@ class LocationDetailActivity : LocalizedActivity() {
                 Toast.makeText(this, getString(R.string.could_not_load), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            val uri = Uri.parse("geo:${loc.latitude},${loc.longitude}?q=${loc.latitude},${loc.longitude}(${Uri.encode(loc.name)})")
-            val mapIntent = Intent(Intent.ACTION_VIEW, uri)
-            if (mapIntent.resolveActivity(packageManager) != null) {
-                startActivity(mapIntent)
-            } else {
-                Toast.makeText(this, getString(R.string.maps_coming, loc.name), Toast.LENGTH_SHORT).show()
+            val label = Uri.encode(loc.name)
+            val geoUri = Uri.parse(
+                "geo:${loc.latitude},${loc.longitude}?q=${loc.latitude},${loc.longitude}($label)"
+            )
+            val mapsWebUri = Uri.parse(
+                "https://www.google.com/maps/search/?api=1&query=${loc.latitude},${loc.longitude}"
+            )
+            val mapIntent = Intent(Intent.ACTION_VIEW, geoUri)
+            try {
+                if (mapIntent.resolveActivity(packageManager) != null) {
+                    startActivity(mapIntent)
+                } else {
+                    startActivity(Intent(Intent.ACTION_VIEW, mapsWebUri))
+                }
+            } catch (_: Exception) {
+                startActivity(Intent(Intent.ACTION_VIEW, mapsWebUri))
             }
         }
 

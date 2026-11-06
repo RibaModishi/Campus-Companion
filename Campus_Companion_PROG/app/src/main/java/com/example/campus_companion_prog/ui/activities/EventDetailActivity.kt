@@ -1,5 +1,6 @@
 package com.example.campus_companion_prog.ui.activities
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -81,7 +82,6 @@ class EventDetailActivity : LocalizedActivity() {
         binding.tvOrganisation.text = event.organiser
         binding.tvDeadline.text = event.endDateTime?.take(10)
             ?: event.startDateTime.take(10)
-        // "Format" card — indoor vs outdoor (not financial value)
         binding.tvValue.text = if (event.isOutdoor) {
             getString(R.string.marker_outdoor)
         } else {
@@ -93,29 +93,83 @@ class EventDetailActivity : LocalizedActivity() {
     }
 
     private fun configureActionButton(event: EventOrOpportunity) {
-        when (event.type) {
-            "BURSARY", "INTERNSHIP" -> {
+        val url = usableExternalUrl(event.externalUrl)
+        val locationId = event.locationId?.trim().orEmpty()
+        val isOpportunity = event.type == "BURSARY" || event.type == "INTERNSHIP"
+
+        // Campus events stay in-app (venue). Only real bursary/internship links leave the app.
+        when {
+            isOpportunity && url != null -> {
+                binding.btnApplyNow.isEnabled = true
                 binding.btnApplyNow.text = getString(R.string.apply_now)
-                binding.btnApplyNow.setOnClickListener {
-                    val url = event.externalUrl
-                    if (url.isNullOrBlank()) {
-                        Toast.makeText(this, getString(R.string.could_not_load), Toast.LENGTH_SHORT).show()
-                    } else {
-                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                    }
-                }
+                binding.btnApplyNow.setOnClickListener { openExternalUrl(url) }
+            }
+            locationId.isNotEmpty() -> {
+                binding.btnApplyNow.isEnabled = true
+                binding.btnApplyNow.text = getString(R.string.view_venue)
+                binding.btnApplyNow.setOnClickListener { openVenue(locationId) }
+            }
+            url != null -> {
+                binding.btnApplyNow.isEnabled = true
+                binding.btnApplyNow.text = getString(R.string.view_details)
+                binding.btnApplyNow.setOnClickListener { openExternalUrl(url) }
             }
             else -> {
-                binding.btnApplyNow.text = getString(R.string.view_details)
+                binding.btnApplyNow.isEnabled = true
+                binding.btnApplyNow.text = if (isOpportunity) {
+                    getString(R.string.apply_now)
+                } else {
+                    getString(R.string.view_venue)
+                }
                 binding.btnApplyNow.setOnClickListener {
-                    val url = event.externalUrl
-                    if (!url.isNullOrBlank()) {
-                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                    } else {
-                        Toast.makeText(this, event.description, Toast.LENGTH_SHORT).show()
-                    }
+                    Toast.makeText(this, getString(R.string.no_venue_or_link), Toast.LENGTH_LONG).show()
                 }
             }
+        }
+    }
+
+    private fun openVenue(locationId: String) {
+        startActivity(
+            Intent(this, LocationDetailActivity::class.java).apply {
+                putExtra(LocationDetailActivity.EXTRA_LOCATION_ID, locationId)
+            }
+        )
+    }
+
+    /** Reject placeholder demo hosts so campus events never dump users on example.edu. */
+    private fun usableExternalUrl(raw: String?): String? {
+        val value = raw?.trim().orEmpty()
+        if (value.isEmpty()) return null
+        val host = try {
+            Uri.parse(
+                when {
+                    value.startsWith("http://", ignoreCase = true) -> value
+                    value.startsWith("https://", ignoreCase = true) -> value
+                    else -> "https://$value"
+                }
+            ).host?.lowercase().orEmpty()
+        } catch (_: Exception) {
+            return null
+        }
+        if (host.isEmpty()) return null
+        if (host == "example.com" || host == "example.edu" || host == "example.org" ||
+            host.endsWith(".example.com") || host.endsWith(".example.edu") || host.endsWith(".example.org")
+        ) {
+            return null
+        }
+        return value
+    }
+
+    private fun openExternalUrl(rawUrl: String) {
+        val normalized = when {
+            rawUrl.startsWith("http://", ignoreCase = true) -> rawUrl
+            rawUrl.startsWith("https://", ignoreCase = true) -> rawUrl
+            else -> "https://$rawUrl"
+        }
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(normalized)))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, getString(R.string.no_external_link), Toast.LENGTH_LONG).show()
         }
     }
 

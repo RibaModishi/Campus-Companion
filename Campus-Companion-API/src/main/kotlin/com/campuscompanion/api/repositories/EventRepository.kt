@@ -48,6 +48,16 @@ class EventRepository {
         event.copy(id = docRef.id, createdAt = createdAt)
     }
 
+    /** Partial update used to attach venue / external links after seed. */
+    suspend fun update(id: String, event: EventOrOpportunity): EventOrOpportunity? = withContext(Dispatchers.IO) {
+        val docRef = collection().document(id)
+        val existing = docRef.get().get()
+        if (!existing.exists()) return@withContext null
+        val createdAt = existing.getLong("createdAt") ?: event.createdAt
+        docRef.set(event.toMap(createdAt)).get()
+        event.copy(id = id, createdAt = createdAt)
+    }
+
     private fun EventOrOpportunity.toMap(createdAt: Long): Map<String, Any?> = mapOf(
         "title" to title,
         "description" to description,

@@ -18,6 +18,7 @@ import com.example.campus_companion_prog.R
 import com.example.campus_companion_prog.BuildConfig
 import com.example.campus_companion_prog.api.CampusLocation
 import com.example.campus_companion_prog.data.CampusRepository
+import com.example.campus_companion_prog.data.DeviceLocationProvider
 import com.example.campus_companion_prog.databinding.FragmentNavigateBinding
 import com.example.campus_companion_prog.domain.WeatherRules
 import com.example.campus_companion_prog.ui.activities.LocationDetailActivity
@@ -95,7 +96,8 @@ class NavigateFragment : Fragment() {
 
     private fun loadLocationsWithWeather() {
         viewLifecycleOwner.lifecycleScope.launch {
-            val weatherResult = repository.getWeatherRecommendation()
+            val coords = DeviceLocationProvider(requireContext()).currentCoordinates()
+            val weatherResult = repository.getWeatherRecommendation(coords?.latitude, coords?.longitude)
             val locationsResult = repository.getLocations()
 
             locationsResult.onFailure { error ->

@@ -32,6 +32,10 @@ logs/
 # Local profile-photo blob storage (uploaded at runtime)
 uploads/
 
+# Local OpenWeather key (never commit)
+openweather.local
+**/openweather.local
+
 # Firebase Console default download names
 *-firebase-adminsdk-*.json
 

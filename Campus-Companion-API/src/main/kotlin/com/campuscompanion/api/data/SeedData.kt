@@ -39,8 +39,10 @@ fun main() = runBlocking {
         logger.info("Skipping location seed - {} locations already exist.", existingLocations.size)
     }
 
+    val locationsForEvents = locationRepository.findAll()
     val existingEvents = eventRepository.findAll()
     if (existingEvents.isEmpty()) {
+        val sampleEvents = resolveSeedEvents(locationsForEvents)
         logger.info("Seeding {} events/opportunities...", sampleEvents.size)
         sampleEvents.forEach { eventRepository.create(it) }
         logger.info("Events/opportunities seeded.")
@@ -134,86 +136,103 @@ private val sampleLocations = listOf(
     )
 )
 
-private val sampleEvents = listOf(
-    EventOrOpportunity(
-        title = "Welcome Week Braai & Social",
-        description = "Kick off the semester with music, food and club sign-ups on the main lawn.",
-        type = "CAMPUS_EVENT",
-        organiser = "Student Representative Council",
-        startDateTime = "2026-10-05T16:00:00Z",
-        endDateTime = "2026-10-05T20:00:00Z",
-        isOutdoor = true,
-        tags = listOf("social", "welcome")
-    ),
-    EventOrOpportunity(
-        title = "NSFAS & Private Bursary Info Session",
-        description = "Learn how to apply for NSFAS and partner-company bursaries for next year.",
-        type = "BURSARY",
-        organiser = "Financial Aid Office",
-        startDateTime = "2026-10-08T13:00:00Z",
-        isOutdoor = false,
-        tags = listOf("funding", "bursary")
-    ),
-    EventOrOpportunity(
-        title = "Software Engineering Internship - Vodacom",
-        description = "12-month paid internship for final-year IT/Computer Science students.",
-        type = "INTERNSHIP",
-        organiser = "Vodacom",
-        startDateTime = "2026-10-01T00:00:00Z",
-        endDateTime = "2026-11-15T00:00:00Z",
-        externalUrl = "https://careers.vodacom.co.za",
-        isOutdoor = false,
-        tags = listOf("engineering", "funded", "IT")
-    ),
-    EventOrOpportunity(
-        title = "CV & LinkedIn Workshop",
-        description = "Hands-on workshop covering CV writing and LinkedIn optimisation for graduate applications.",
-        type = "WORKSHOP",
-        organiser = "Career Development Centre",
-        startDateTime = "2026-10-10T10:00:00Z",
-        endDateTime = "2026-10-10T12:00:00Z",
-        isOutdoor = false,
-        tags = listOf("careers", "workshop")
-    ),
-    EventOrOpportunity(
-        title = "Robotics Society Weekly Meetup",
-        description = "Weekly build session for the campus robotics club - all skill levels welcome.",
-        type = "SOCIETY_ACTIVITY",
-        organiser = "Robotics Society",
-        startDateTime = "2026-10-06T17:00:00Z",
-        endDateTime = "2026-10-06T19:00:00Z",
-        isOutdoor = false,
-        tags = listOf("society", "robotics")
-    ),
-    EventOrOpportunity(
-        title = "Outdoor Movie Night",
-        description = "Screening on the main lawn - bring a blanket, weather permitting.",
-        type = "CAMPUS_EVENT",
-        organiser = "Student Activities",
-        startDateTime = "2026-10-12T19:00:00Z",
-        endDateTime = "2026-10-12T21:30:00Z",
-        isOutdoor = true,
-        tags = listOf("social", "outdoor")
-    ),
-    EventOrOpportunity(
-        title = "Anglo American Engineering Bursary",
-        description = "Full-cost bursary covering tuition, accommodation and a living allowance.",
-        type = "BURSARY",
-        organiser = "Anglo American",
-        startDateTime = "2026-09-01T00:00:00Z",
-        endDateTime = "2026-10-31T00:00:00Z",
-        externalUrl = "https://www.angloamerican.com/careers/bursaries",
-        isOutdoor = false,
-        tags = listOf("engineering", "funded")
-    ),
-    EventOrOpportunity(
-        title = "Outdoor Fitness Bootcamp",
-        description = "Free weekly bootcamp session run by the Sport Club on the sports field.",
-        type = "SOCIETY_ACTIVITY",
-        organiser = "Sport Club",
-        startDateTime = "2026-10-07T06:30:00Z",
-        endDateTime = "2026-10-07T07:30:00Z",
-        isOutdoor = true,
-        tags = listOf("fitness", "society")
+/**
+ * Seed events use placeholder location names resolved at runtime after locations
+ * are inserted. See [resolveSeedEvents] — demo data always has a venue or URL so
+ * the Android "View details" / "Apply now" actions work end-to-end.
+ */
+private fun resolveSeedEvents(locations: List<CampusLocation>): List<EventOrOpportunity> {
+    fun loc(nameContains: String) =
+        locations.firstOrNull { it.name.contains(nameContains, ignoreCase = true) }?.id
+
+    return listOf(
+        EventOrOpportunity(
+            title = "Welcome Week Braai & Social",
+            description = "Kick off the semester with music, food and club sign-ups on the main lawn.",
+            type = "CAMPUS_EVENT",
+            organiser = "Student Representative Council",
+            startDateTime = "2026-10-05T16:00:00Z",
+            endDateTime = "2026-10-05T20:00:00Z",
+            locationId = loc("Courtyard"),
+            isOutdoor = true,
+            tags = listOf("social", "welcome")
+        ),
+        EventOrOpportunity(
+            title = "NSFAS & Private Bursary Info Session",
+            description = "Learn how to apply for NSFAS and partner-company bursaries for next year.",
+            type = "BURSARY",
+            organiser = "Financial Aid Office",
+            startDateTime = "2026-10-08T13:00:00Z",
+            locationId = loc("Student Support"),
+            externalUrl = "https://www.nsfas.org.za",
+            isOutdoor = false,
+            tags = listOf("funding", "bursary")
+        ),
+        EventOrOpportunity(
+            title = "Software Engineering Internship - Vodacom",
+            description = "12-month paid internship for final-year IT/Computer Science students.",
+            type = "INTERNSHIP",
+            organiser = "Vodacom",
+            startDateTime = "2026-10-01T00:00:00Z",
+            endDateTime = "2026-11-15T00:00:00Z",
+            externalUrl = "https://careers.vodacom.co.za",
+            isOutdoor = false,
+            tags = listOf("engineering", "funded", "IT")
+        ),
+        EventOrOpportunity(
+            title = "CV & LinkedIn Workshop",
+            description = "Hands-on workshop covering CV writing and LinkedIn optimisation for graduate applications.",
+            type = "WORKSHOP",
+            organiser = "Career Development Centre",
+            startDateTime = "2026-10-10T10:00:00Z",
+            endDateTime = "2026-10-10T12:00:00Z",
+            locationId = loc("Lecture Venue"),
+            isOutdoor = false,
+            tags = listOf("careers", "workshop")
+        ),
+        EventOrOpportunity(
+            title = "Robotics Society Weekly Meetup",
+            description = "Weekly build session for the campus robotics club - all skill levels welcome.",
+            type = "SOCIETY_ACTIVITY",
+            organiser = "Robotics Society",
+            startDateTime = "2026-10-06T17:00:00Z",
+            endDateTime = "2026-10-06T19:00:00Z",
+            locationId = loc("Engineering Lab"),
+            isOutdoor = false,
+            tags = listOf("society", "robotics")
+        ),
+        EventOrOpportunity(
+            title = "Outdoor Movie Night",
+            description = "Screening on the main lawn - bring a blanket, weather permitting.",
+            type = "CAMPUS_EVENT",
+            organiser = "Student Activities",
+            startDateTime = "2026-10-12T19:00:00Z",
+            endDateTime = "2026-10-12T21:30:00Z",
+            locationId = loc("Rooftop"),
+            isOutdoor = true,
+            tags = listOf("social", "outdoor")
+        ),
+        EventOrOpportunity(
+            title = "Anglo American Engineering Bursary",
+            description = "Full-cost bursary covering tuition, accommodation and a living allowance.",
+            type = "BURSARY",
+            organiser = "Anglo American",
+            startDateTime = "2026-09-01T00:00:00Z",
+            endDateTime = "2026-10-31T00:00:00Z",
+            externalUrl = "https://www.angloamerican.com/careers/bursaries",
+            isOutdoor = false,
+            tags = listOf("engineering", "funded")
+        ),
+        EventOrOpportunity(
+            title = "Outdoor Fitness Bootcamp",
+            description = "Free weekly bootcamp session run by the Sport Club on the sports field.",
+            type = "SOCIETY_ACTIVITY",
+            organiser = "Sport Club",
+            startDateTime = "2026-10-07T06:30:00Z",
+            endDateTime = "2026-10-07T07:30:00Z",
+            locationId = loc("Parking Lot"),
+            isOutdoor = true,
+            tags = listOf("fitness", "society")
+        )
     )
-)
+}

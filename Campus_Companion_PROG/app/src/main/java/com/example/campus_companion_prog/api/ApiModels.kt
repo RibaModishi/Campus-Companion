@@ -106,7 +106,15 @@ data class SyncResponse(
 
 data class WeatherRecommendation(
     val condition: String,
-    val temperatureCelsius: Double?,
+    val temperatureCelsius: Double? = null,
+    val feelsLikeCelsius: Double? = null,
+    val humidityPercent: Int? = null,
+    val windSpeedMs: Double? = null,
+    val rawDescription: String? = null,
+    val placeName: String? = null,
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+    val isMock: Boolean = false,
     val message: String,
     val recommendedLocationIds: List<String>? = emptyList(),
     val recommendedLocations: List<CampusLocation>? = emptyList(),

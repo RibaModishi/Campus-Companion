@@ -18,7 +18,11 @@
     <!-- Standard Neutrals -->
     <color name="white">#FFFFFF</color>
     <color name="background_light">#F5F7F6</color>
+    <color name="surface_card">#FFFFFF</color>
     <color name="card_border">#E2E9E5</color>
+    <!-- Solid dark nav bar so Back / Home / Recents stay visible on every screen. -->
+    <color name="system_nav_bar">#111827</color>
+    <color name="divider">#F3F4F6</color>
 
     <!-- Dark Glassmorphism Surfaces -->
     <color name="dark_background">#0A0A0C</color>

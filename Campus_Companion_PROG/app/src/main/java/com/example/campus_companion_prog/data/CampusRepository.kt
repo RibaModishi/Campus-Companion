@@ -87,18 +87,24 @@ class CampusRepository {
         Result.failure(IllegalStateException(ex.message ?: "Could not remove saved item."))
     }
 
-    suspend fun getWeatherRecommendation(mockCondition: String? = null) = try {
-        Log.i(TAG, "GET /api/recommendations/weather mock=$mockCondition")
-        Result.success(RetrofitClient.api.getWeatherRecommendation(mockCondition))
+    suspend fun getWeatherRecommendation(
+        latitude: Double? = null,
+        longitude: Double? = null
+    ) = try {
+        Log.i(TAG, "GET /api/recommendations/weather lat=$latitude lon=$longitude")
+        Result.success(RetrofitClient.api.getWeatherRecommendation(latitude, longitude))
     } catch (ex: HttpException) {
         Result.failure(apiError(ex))
     } catch (ex: Exception) {
         Result.failure(IllegalStateException(ex.message ?: "Could not load weather recommendations."))
     }
 
-    suspend fun getEventWeatherWarnings(mockCondition: String? = null) = try {
-        Log.i(TAG, "GET /api/recommendations/events-weather mock=$mockCondition")
-        Result.success(RetrofitClient.api.getEventWeatherWarnings(mockCondition))
+    suspend fun getEventWeatherWarnings(
+        latitude: Double? = null,
+        longitude: Double? = null
+    ) = try {
+        Log.i(TAG, "GET /api/recommendations/events-weather lat=$latitude lon=$longitude")
+        Result.success(RetrofitClient.api.getEventWeatherWarnings(latitude, longitude))
     } catch (ex: HttpException) {
         Result.failure(apiError(ex))
     } catch (ex: Exception) {

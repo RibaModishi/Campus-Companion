@@ -66,11 +66,15 @@ interface CampusCompanionApi {
 
     @GET("api/recommendations/weather")
     suspend fun getWeatherRecommendation(
+        @Query("lat") lat: Double? = null,
+        @Query("lon") lon: Double? = null,
         @Query("mockCondition") mockCondition: String? = null
     ): WeatherRecommendation
 
     @GET("api/recommendations/events-weather")
     suspend fun getEventWeatherWarnings(
+        @Query("lat") lat: Double? = null,
+        @Query("lon") lon: Double? = null,
         @Query("mockCondition") mockCondition: String? = null
     ): List<EventWeatherWarning>
 }

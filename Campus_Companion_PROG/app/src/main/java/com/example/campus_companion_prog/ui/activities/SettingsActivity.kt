@@ -9,12 +9,9 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.appcompat.app.AlertDialog
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import coil.load
 import coil.transform.CircleCropTransformation
@@ -25,6 +22,7 @@ import com.example.campus_companion_prog.data.LocalPreferences
 import com.example.campus_companion_prog.data.ProfilePhotoRepository
 import com.example.campus_companion_prog.databinding.ActivitySettingsBinding
 import com.example.campus_companion_prog.i18n.LocaleHelper
+import com.example.campus_companion_prog.ui.ThemeHelper
 import kotlinx.coroutines.launch
 
 /**
@@ -62,17 +60,11 @@ class SettingsActivity : LocalizedActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
 
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         localPreferences = LocalPreferences(this)
         setContentView(binding.root)
-
-        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+        ensureSystemNavigationVisible()
 
         binding.btnSettingsBack.setOnClickListener { finish() }
 
@@ -85,6 +77,7 @@ class SettingsActivity : LocalizedActivity() {
         suppressSwitchCallbacks = true
         binding.switchPushNotifications.isChecked = localPreferences.pushNotificationsEnabled
         binding.switchBiometric.isChecked = localPreferences.biometricEnabled
+        binding.switchDarkMode.isChecked = localPreferences.darkModeEnabled
         suppressSwitchCallbacks = false
 
         binding.switchPushNotifications.setOnCheckedChangeListener { _, isChecked ->
@@ -100,6 +93,18 @@ class SettingsActivity : LocalizedActivity() {
                 this,
                 if (isChecked) getString(R.string.push_enabled)
                 else getString(R.string.push_disabled),
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+
+        binding.switchDarkMode.setOnCheckedChangeListener { _, isChecked ->
+            if (suppressSwitchCallbacks) return@setOnCheckedChangeListener
+            localPreferences.darkModeEnabled = isChecked
+            ThemeHelper.applyFromPreferences(localPreferences)
+            Toast.makeText(
+                this,
+                if (isChecked) getString(R.string.dark_mode_enabled)
+                else getString(R.string.dark_mode_disabled),
                 Toast.LENGTH_SHORT
             ).show()
         }

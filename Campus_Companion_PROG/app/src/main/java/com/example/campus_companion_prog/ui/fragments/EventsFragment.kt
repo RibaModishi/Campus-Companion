@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.campus_companion_prog.R
 import com.example.campus_companion_prog.api.EventOrOpportunity
 import com.example.campus_companion_prog.data.CampusRepository
+import com.example.campus_companion_prog.data.DeviceLocationProvider
 import com.example.campus_companion_prog.databinding.FragmentEventsBinding
 import com.example.campus_companion_prog.domain.WeatherRules
 import com.example.campus_companion_prog.ui.activities.EventDetailActivity

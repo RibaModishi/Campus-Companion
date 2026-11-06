@@ -55,9 +55,28 @@ object AppConfig {
      * GET /api/recommendations/weather. If unset, that endpoint falls back to a
      * clearly-labelled mock response so the route can still be demoed/tested
      * before a real key is obtained.
+     *
+     * Resolution order:
+     * 1. Environment variable `OPENWEATHER_API_KEY`
+     * 2. Local file `openweather.local` (gitignored) containing only the key
      */
     val openWeatherApiKey: String?
         get() = System.getenv("OPENWEATHER_API_KEY")?.takeIf { it.isNotBlank() }
+            ?: readLocalSecret("openweather.local")
+
+    private fun readLocalSecret(fileName: String): String? {
+        val candidates = listOf(
+            java.io.File(fileName),
+            java.io.File("../$fileName"),
+            java.io.File("Campus-Companion-API/$fileName")
+        )
+        return candidates
+            .firstOrNull { it.isFile }
+            ?.readText()
+            ?.lines()
+            ?.map { it.trim() }
+            ?.firstOrNull { it.isNotBlank() && !it.startsWith("#") }
+    }
 
     /** Default campus coordinates used for the weather lookup; override per real campus. */
     val campusLatitude: Double

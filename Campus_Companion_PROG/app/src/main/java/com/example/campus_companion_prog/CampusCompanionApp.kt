@@ -8,6 +8,7 @@ import android.util.Log
 import com.example.campus_companion_prog.data.LocalPreferences
 import com.example.campus_companion_prog.i18n.LocaleHelper
 import com.example.campus_companion_prog.notifications.CampusMessagingService
+import com.example.campus_companion_prog.ui.ThemeHelper
 import com.google.firebase.messaging.FirebaseMessaging
 
 class CampusCompanionApp : Application() {
@@ -15,7 +16,9 @@ class CampusCompanionApp : Application() {
     override fun onCreate() {
         super.onCreate()
         Log.i(TAG, "Application onCreate")
-        LocaleHelper.applyAppLocale(LocalPreferences(this).preferredLanguage)
+        val prefs = LocalPreferences(this)
+        ThemeHelper.applyFromPreferences(prefs)
+        LocaleHelper.applyAppLocale(prefs.preferredLanguage)
         ensureNotificationChannel()
         refreshFcmToken()
     }

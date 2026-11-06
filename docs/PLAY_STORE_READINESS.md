@@ -10,14 +10,14 @@
 | 1 | Unique `applicationId` | Done | `com.example.campus_companion_prog` (rename before public listing if required) |
 | 2 | Custom launcher icon | In progress | Replace default `@mipmap/ic_launcher` assets |
 | 3 | Feature graphic (1024×500) | Pending | Create for Play Console listing |
-| 4 | Phone screenshots (min 2) | Pending | Capture auth, navigate, events, saved, settings on physical device |
+| 4 | Phone screenshots (min 2) | Done | Five PNGs under `docs/play-store/` (home, navigate+map, events, saved, settings) |
 | 5 | Short / full description | Pending | Draft in Play Console |
 | 6 | Privacy policy URL | Pending | Required for Auth / FCM / Storage |
 | 7 | Content rating questionnaire | Pending | Play Console |
 | 8 | Target SDK current | Done | `targetSdk = 36` |
 | 9 | Release signing configured | Done (local) | Upload keystore kept gitignored under `Campus_Companion_PROG/keystore/` |
 | 10 | Signed release APK or AAB | Done | `docs/play-store/campus-companion-release.apk` |
-| 11 | Store listing screenshots in repo | Pending | Capture on a **physical phone** and save under `docs/play-store/` (see list below) |
+| 11 | Store listing screenshots in repo | Done | Emulator captures in `docs/play-store/`; optional swap with physical-phone shots later |
 
 ## Signing (local only)
 

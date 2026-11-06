@@ -12,6 +12,7 @@ import io.ktor.server.response.respond
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.get
 import io.ktor.server.routing.post
+import io.ktor.server.routing.put
 
 /**
  * GET  /api/events                                   - combined events/opportunities feed
@@ -65,3 +66,31 @@ fun Route.eventRoutes(eventRepository: EventRepository) {
         call.respond(HttpStatusCode.Created, created)
     }
 }
+
+    put("/api/events/{id}") {
+        val id = call.parameters["id"] ?: throw BadRequestException("Missing event id")
+        val body = call.receive<CreateEventRequest>()
+
+        Validation.requireNonBlank(body.title, "title")
+        Validation.requireValidItemType(body.type)
+        Validation.requireNonBlank(body.startDateTime, "startDateTime")
+
+        val updated = eventRepository.update(
+            id,
+            EventOrOpportunity(
+                id = id,
+                title = body.title,
+                description = body.description,
+                type = body.type,
+                organiser = body.organiser,
+                startDateTime = body.startDateTime,
+                endDateTime = body.endDateTime,
+                locationId = body.locationId,
+                externalUrl = body.externalUrl,
+                isOutdoor = body.isOutdoor,
+                tags = body.tags
+            )
+        ) ?: throw NotFoundException("No event found with id '$id'")
+
+        call.respond(HttpStatusCode.OK, updated)
+    }

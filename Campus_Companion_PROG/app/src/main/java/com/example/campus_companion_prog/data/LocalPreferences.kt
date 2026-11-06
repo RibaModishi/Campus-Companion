@@ -26,6 +26,13 @@ class LocalPreferences(context: Context) {
             Log.d(TAG, "biometricEnabled=$value")
         }
 
+    var darkModeEnabled: Boolean
+        get() = prefs.getBoolean(KEY_DARK_MODE, false)
+        set(value) {
+            prefs.edit().putBoolean(KEY_DARK_MODE, value).apply()
+            Log.d(TAG, "darkModeEnabled=$value")
+        }
+
     var preferredLanguage: String
         get() = prefs.getString(KEY_LANG, "en") ?: "en"
         set(value) {
@@ -57,6 +64,7 @@ class LocalPreferences(context: Context) {
         private const val PREFS_NAME = "campus_companion_prefs"
         private const val KEY_PUSH = "push_notifications_enabled"
         private const val KEY_BIOMETRIC = "biometric_enabled"
+        private const val KEY_DARK_MODE = "dark_mode_enabled"
         private const val KEY_LANG = "preferred_language"
         private const val KEY_FCM = "fcm_token"
         private const val KEY_PHOTO = "profile_photo_url"

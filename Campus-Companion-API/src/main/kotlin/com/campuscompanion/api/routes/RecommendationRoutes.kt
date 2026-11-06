@@ -7,6 +7,7 @@ import com.campuscompanion.api.models.WeatherRecommendation
 import com.campuscompanion.api.repositories.EventRepository
 import com.campuscompanion.api.repositories.LocationRepository
 import com.campuscompanion.api.services.WeatherService
+import com.campuscompanion.api.util.BadRequestException
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.response.respond
 import io.ktor.server.routing.Route
@@ -14,14 +15,10 @@ import io.ktor.server.routing.get
 import kotlinx.serialization.Serializable
 
 /**
- * GET /api/recommendations/weather[?mockCondition=RAIN]
+ * GET /api/recommendations/weather[?lat=&lon=]
  *
- * Fetches current weather for the campus and returns campus locations best
- * suited to it, e.g. indoor/covered spaces when it's raining, outdoor chill
- * spots when it's clear and mild. This is a first working implementation of
- * the rule described in the plan ("Riba's weather rules"); Riba owns refining
- * the scoring logic itself (see services/WeatherService.kt + this file), while
- * this endpoint (Khumo's ownership) stays stable for the Android client.
+ * Fetches current weather for the caller's coordinates (or campus defaults when
+ * lat/lon are omitted) and returns campus locations best suited to it.
  *
  * Left public/unauthenticated so it can power the dashboard before sign-in.
  */
@@ -33,7 +30,8 @@ fun Route.recommendationRoutes(
 
     get("/api/recommendations/weather") {
         val mockCondition = call.request.queryParameters["mockCondition"]
-        val weather = weatherService.currentWeather(mockCondition)
+        val (lat, lon) = parseCoordinates(call.request.queryParameters["lat"], call.request.queryParameters["lon"])
+        val weather = weatherService.currentWeather(mockCondition, lat, lon)
         val allLocations = locationRepository.findAll()
         val allLocationsWithStatus = allLocations.map {
             LocationWeatherInfo(it, it.weatherStatus(weather.condition))
@@ -49,6 +47,14 @@ fun Route.recommendationRoutes(
             WeatherRecommendation(
                 condition = weather.condition,
                 temperatureCelsius = weather.temperatureCelsius,
+                feelsLikeCelsius = weather.feelsLikeCelsius,
+                humidityPercent = weather.humidityPercent,
+                windSpeedMs = weather.windSpeedMs,
+                rawDescription = weather.rawDescription,
+                placeName = weather.placeName,
+                latitude = weather.latitude,
+                longitude = weather.longitude,
+                isMock = weather.isMock,
                 message = message,
                 recommendedLocationIds = recommended.map { it.id },
                 recommendedLocations = recommended,
@@ -59,13 +65,28 @@ fun Route.recommendationRoutes(
 
     get("/api/recommendations/events-weather") {
         val mockCondition = call.request.queryParameters["mockCondition"]
-        val weather = weatherService.currentWeather(mockCondition)
+        val (lat, lon) = parseCoordinates(call.request.queryParameters["lat"], call.request.queryParameters["lon"])
+        val weather = weatherService.currentWeather(mockCondition, lat, lon)
         val events = eventRepository.findAll()
         val warnings = events.map {
             EventWeatherWarning(it.id, eventWeatherWarning(it.isOutdoor, weather.condition))
         }
         call.respond(HttpStatusCode.OK, warnings)
     }
+}
+
+private fun parseCoordinates(latRaw: String?, lonRaw: String?): Pair<Double?, Double?> {
+    if (latRaw.isNullOrBlank() && lonRaw.isNullOrBlank()) return null to null
+    if (latRaw.isNullOrBlank() || lonRaw.isNullOrBlank()) {
+        throw BadRequestException("Provide both lat and lon, or neither")
+    }
+    val lat = latRaw.toDoubleOrNull()
+        ?: throw BadRequestException("lat must be a number")
+    val lon = lonRaw.toDoubleOrNull()
+        ?: throw BadRequestException("lon must be a number")
+    if (lat !in -90.0..90.0) throw BadRequestException("lat must be between -90 and 90")
+    if (lon !in -180.0..180.0) throw BadRequestException("lon must be between -180 and 180")
+    return lat to lon
 }
 
 @Serializable
