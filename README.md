@@ -21,7 +21,6 @@ The project includes an Android application and a Kotlin/Ktor backend API. Fireb
 - [Offline Capability and Synchronisation](#offline-capability-and-synchronisation)
 - [Blob Storage (Profile Photos)](#blob-storage-profile-photos)
 - [Release Notes and Play Store Readiness](#release-notes-and-play-store-readiness)
-- [AI-use Write-up](#ai-use-write-up)
 - [Version Control Strategy](#version-control-strategy)
 - [GitHub Actions Automation](#github-actions-automation)
 - [Setup and Prerequisites](#setup-and-prerequisites)
@@ -62,7 +61,7 @@ The project consists of an Android client and a Kotlin/Ktor REST API. Firebase A
 | Phone `API_BASE_URL` setup | [`Campus_Companion_PROG/local.properties.example`](Campus_Companion_PROG/local.properties.example) |
 | Release notes (since prototype) | [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) |
 | Play Store readiness | [`docs/PLAY_STORE_READINESS.md`](docs/PLAY_STORE_READINESS.md) |
-| AI-use write-up | [`docs/AI_USE_WRITEUP.md`](docs/AI_USE_WRITEUP.md) |
+| Play Store screenshots + signed APK | [`docs/play-store/`](docs/play-store/) |
 
 ---
 
@@ -265,15 +264,9 @@ Structured profile fields (name, email, language) stay in Firestore via the API.
 | :--- | :--- |
 | Formal release notes (since prototype) | [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) |
 | Play Store readiness checklist + signing | [`docs/PLAY_STORE_READINESS.md`](docs/PLAY_STORE_READINESS.md) |
-| Store screenshots / signed APK folder | [`docs/play-store/`](docs/play-store/) — signed APK included; phone screenshots still to capture |
+| Store screenshots / signed APK folder | [`docs/play-store/`](docs/play-store/) — signed APK + five promotional PNGs |
 
 Minimum Play evidence for markers: signed production APK or AAB, promotional phone screenshots, custom icon. Do not commit keystores or signing passwords.
-
----
-
-## AI-use Write-up
-
-If generative AI was used during Final POE work, the transparent narrative (â‰¤500 words) is in [`docs/AI_USE_WRITEUP.md`](docs/AI_USE_WRITEUP.md). It explains code generation, bug fixing, documentation support, and how tools were cited in IIE Harvard style.
 
 ---
 
@@ -376,7 +369,19 @@ Manual API tests: import [`Campus-Companion-API/postman/CampusCompanion.postman_
 | Newman collection run | <img width="720" alt="Newman summary" src="Campus-Companion-API/docs/screenshots/newman-collection-summary.png" /> | Full collection run: **25 requests, 0 failed tests** |
 | JSON samples | [`Campus-Companion-API/docs/evidence/`](Campus-Companion-API/docs/evidence/) | Sample bodies + live response JSON under `evidence/newman/views/` |
 
-### App UI evidence (data from your API)
+### Play Store promotional screenshots (Final POE)
+
+Folder: [`docs/play-store/`](docs/play-store/) (not the older Part 2 set under `Campus-Companion-API/docs/screenshots/`).
+
+| Screen | Preview | File |
+| :--- | :---: | :--- |
+| Home + live weather | <img width="240" alt="Home" src="docs/play-store/screenshot-01-home.png" /> | [`screenshot-01-home.png`](docs/play-store/screenshot-01-home.png) |
+| Navigate (Google Maps) | <img width="240" alt="Navigate" src="docs/play-store/screenshot-02-navigate.png" /> | [`screenshot-02-navigate.png`](docs/play-store/screenshot-02-navigate.png) |
+| Events & Opportunities | <img width="240" alt="Events" src="docs/play-store/screenshot-03-events.png" /> | [`screenshot-03-events.png`](docs/play-store/screenshot-03-events.png) |
+| Saved Items | <img width="240" alt="Saved" src="docs/play-store/screenshot-04-saved.png" /> | [`screenshot-04-saved.png`](docs/play-store/screenshot-04-saved.png) |
+| Settings | <img width="240" alt="Settings" src="docs/play-store/screenshot-05-settings.png" /> | [`screenshot-05-settings.png`](docs/play-store/screenshot-05-settings.png) |
+
+### App UI evidence (earlier Part 2 / API demo set)
 
 | Feature | Evidence | Description |
 | :--- | :---: | :--- |
@@ -395,7 +400,7 @@ Manual API tests: import [`Campus-Companion-API/postman/CampusCompanion.postman_
 | :--- | :--- |
 | Khumo-Thato Chabeli | Firebase Authentication and authenticated accounts; Firestore NoSQL via the Ktor API; Firebase ID-token validation; FCM push notifications; biometric auth integration support; backend/API deployment and cloud-data evidence; REST endpoints, seed data, API docs, and Postman. **Blob storage:** team uses API file blobs (`POST /api/users/me/avatar` → `uploads/avatars/`), not Firebase Storage (avoids Blaze billing). |
 | Khensani Maluleke | Android UI/UX, screens, navigation, design system, README, and screenshots |
-| Orearabetse Riba | Offline actions and synchronisation after reconnect; weather-aware recommendations and event suitability rules; input validation and error handling; unit tests and integration evidence; release notes since prototype; Play Store readiness checklist and signed production APK coordination; AI-use write-up; profile-photo blob upload on the Ktor API (with Khumo); IIE Harvard references on owned README sections and code comments |
+| Orearabetse Riba | Offline actions and synchronisation after reconnect; weather-aware recommendations and event suitability rules; input validation and error handling; unit tests and integration evidence; release notes since prototype; Play Store readiness checklist, signed production APK, and store screenshots; profile-photo blob upload on the Ktor API (with Khumo); IIE Harvard references on owned README sections and code comments |
 
 Final deployment commit on `main` must be tagged **`Final POE`**.
 
