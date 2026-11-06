@@ -20,7 +20,7 @@ The project includes an Android application and a Kotlin/Ktor backend API. Fireb
 - [Repository Structure](#repository-structure)
 - [Offline Capability and Synchronisation](#offline-capability-and-synchronisation)
 - [Blob Storage (Profile Photos)](#blob-storage-profile-photos)
-- [Release Notes and Play Store Readiness](#release-notes-and-play-store-readiness)
+- [Play Store artefacts](#play-store-artefacts)
 - [Version Control Strategy](#version-control-strategy)
 - [GitHub Actions Automation](#github-actions-automation)
 - [Setup and Prerequisites](#setup-and-prerequisites)
@@ -59,8 +59,6 @@ The project consists of an Android client and a Kotlin/Ktor REST API. Firebase A
 | Screenshots (app + API tooling) | [`Campus-Companion-API/docs/screenshots/`](Campus-Companion-API/docs/screenshots/) |
 | Handover | [`Campus-Companion-API/docs/HANDOVER.md`](Campus-Companion-API/docs/HANDOVER.md) |
 | Phone `API_BASE_URL` setup | [`Campus_Companion_PROG/local.properties.example`](Campus_Companion_PROG/local.properties.example) |
-| Release notes (since prototype) | [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) |
-| Play Store readiness | [`docs/PLAY_STORE_READINESS.md`](docs/PLAY_STORE_READINESS.md) |
 | Play Store screenshots + signed APK | [`docs/play-store/`](docs/play-store/) |
 
 ---
@@ -91,11 +89,11 @@ The app uses live weather information to make campus information more useful. It
 
 For example, outdoor activities can be highlighted when the weather is suitable, while indoor options can be more useful when conditions are not ideal. This makes the app more helpful than a simple list of campus locations.
 
-**Owner (Orearabetse Riba):** Android domain rules live in `WeatherRules`. Suitability considers rain, heat, cold, wind, and clear conditions against indoor, covered, and air-conditioning flags on each location. Marker colours and labels update on Navigate so students can scan the campus map quickly. Unit tests in `WeatherRulesTest` lock the expected behaviour for markers and CI.
+Android domain rules live in `WeatherRules`. Suitability considers rain, heat, cold, wind, and clear conditions against indoor, covered, and air-conditioning flags on each location. Marker colours and labels update on Navigate so students can scan the campus map quickly. Unit tests in `WeatherRulesTest` lock the expected behaviour for markers and CI.
 
 ### Weather-aware event information
 
-Weather is also considered when events are displayed. Outdoor events can include weather context so students know what to expect before deciding to attend. This connects the events feature with the weather feature in a practical way. The same owner keeps Android banners aligned with API recommendation responses such as `GET /api/recommendations/events-weather`.
+Weather is also considered when events are displayed. Outdoor events can include weather context so students know what to expect before deciding to attend. This connects the events feature with the weather feature in a practical way. Android banners stay aligned with API recommendation responses such as `GET /api/recommendations/events-weather`.
 
 ### Campus maps and navigation
 
@@ -229,7 +227,7 @@ The authentication screens use Firebase Auth. Retrofit attaches the Firebase ID 
 
 ## Offline Capability and Synchronisation
 
-**Owner: Orearabetse Riba.** Favourite writes use an offline-first approach so students do not lose saves when campus Wi-Fi drops:
+Favourite writes use an offline-first approach so students do not lose saves when campus Wi-Fi drops:
 
 1. The app attempts `POST /api/favourites`.
 2. If a network error occurs, `PendingSyncActionEntity` stores the action in Room (SQLite abstraction).
@@ -243,8 +241,6 @@ Relevant classes include `FavouriteOfflineRepository`, `SyncActionMapper`, `AppD
 
 ## Blob Storage (Profile Photos)
 
-**Owner: Orearabetse Riba** (Final POE learning objective: blob storage).
-
 Profile photos use **blob/object storage on the custom Ktor API** (not Firestore documents, and not Firebase Storage — so no Blaze billing). Flow:
 
 1. Student picks an image from Settings or Profile.
@@ -256,17 +252,13 @@ Structured profile fields (name, email, language) stay in Firestore via the API.
 
 ---
 
-## Release Notes and Play Store Readiness
-
-**Owner: Orearabetse Riba.**
+## Play Store artefacts
 
 | Deliverable | Path |
 | :--- | :--- |
-| Formal release notes (since prototype) | [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) |
-| Play Store readiness checklist + signing | [`docs/PLAY_STORE_READINESS.md`](docs/PLAY_STORE_READINESS.md) |
-| Store screenshots / signed APK folder | [`docs/play-store/`](docs/play-store/) — signed APK + five promotional PNGs |
+| Store screenshots + signed APK | [`docs/play-store/`](docs/play-store/) — `campus-companion-release.apk` and `screenshot-01` … `screenshot-05` |
 
-Minimum Play evidence for markers: signed production APK or AAB, promotional phone screenshots, custom icon. Do not commit keystores or signing passwords.
+Do not commit keystores or signing passwords.
 
 ---
 
@@ -408,7 +400,7 @@ Final deployment commit on `main` must be tagged **`Final POE`**.
 
 ## References (IIE Harvard)
 
-References below support **Orearabetse Riba's** Final POE sections (offline sync, weather rules, validation/testing, blob storage, Play Store readiness, and AI documentation). Format follows IIE Harvard for websites and YouTube.
+References below support Final POE topics (offline sync, weather rules, validation/testing, blob storage, and Play Store readiness). Format follows IIE Harvard for websites and YouTube.
 
 Android Developers. 2023. *Schedule tasks with WorkManager*. [Online]. Available at: https://developer.android.com/topic/libraries/architecture/workmanager [Accessed: 6 November 2026].
 
