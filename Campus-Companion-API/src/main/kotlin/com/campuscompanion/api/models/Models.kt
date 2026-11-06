@@ -36,7 +36,9 @@ data class UserProfile(
     val email: String,
     val preferredLanguage: String = SupportedLanguage.DEFAULT,
     val createdAt: Long = 0L,
-    val updatedAt: Long = 0L
+    val updatedAt: Long = 0L,
+    val photoUrl: String? = null,
+    val fcmToken: String? = null
 )
 
 @Serializable

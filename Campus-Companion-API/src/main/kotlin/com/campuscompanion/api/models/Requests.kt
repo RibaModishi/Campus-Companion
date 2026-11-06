@@ -10,6 +10,16 @@ data class UpsertProfileRequest(
 )
 
 @Serializable
+data class PhotoUrlRequest(
+    val photoUrl: String
+)
+
+@Serializable
+data class DeviceRegistrationRequest(
+    val fcmToken: String
+)
+
+@Serializable
 data class CreateFavouriteRequest(
     val itemType: String,
     val itemId: String

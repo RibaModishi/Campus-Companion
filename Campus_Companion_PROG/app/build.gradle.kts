@@ -5,6 +5,10 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// OneDrive locks folders under Desktop while Gradle deletes and recreates them.
+val localAppData = System.getenv("LOCALAPPDATA") ?: System.getProperty("java.io.tmpdir")
+layout.buildDirectory.set(file("$localAppData/campus-companion-app-build"))
+
 val localProperties = Properties().apply {
     val propertiesFile = rootProject.file("local.properties")
     if (propertiesFile.exists()) propertiesFile.inputStream().use { load(it) }
@@ -76,6 +80,7 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
     implementation(libs.firebase.messaging)
+    implementation(libs.firebase.storage)
     implementation(libs.kotlinx.coroutines.play.services)
     implementation(libs.kotlinx.coroutines.android)
 

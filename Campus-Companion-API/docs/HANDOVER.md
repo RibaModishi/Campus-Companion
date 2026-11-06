@@ -83,7 +83,8 @@ This API does **not** issue its own login — it trusts Firebase Auth:
 | Event Details | `GET /api/events/{id}`, `POST /api/favourites` (save button) |
 | Saved Items | `GET /api/favourites` — then match each `itemId` against `GET /api/locations` or `GET /api/events` results to show full details |
 | Settings (language) | `PUT /api/users/me/settings` |
-| Profile | `GET /api/users/me` |
+| Profile | `GET /api/users/me`, `PUT /api/users/me/photo` (after a Firebase Storage upload) |
+| Push registration | `PUT /api/users/me/device` |
 
 ### 4. Handling loading/error states (your deliverable)
 

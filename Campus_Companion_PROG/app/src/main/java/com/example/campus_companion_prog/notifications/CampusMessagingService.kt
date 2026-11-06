@@ -8,18 +8,27 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.example.campus_companion_prog.R
 import com.example.campus_companion_prog.data.LocalPreferences
+import com.example.campus_companion_prog.data.DeviceRegistration
+import com.google.firebase.auth.FirebaseAuth
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 
 /**
- * Receives FCM pushes. Token is stored locally for demo evidence;
- * server-side device registration can be extended later.
+ * Receives FCM pushes and registers a refreshed token with the API when the user is signed in.
  */
 class CampusMessagingService : FirebaseMessagingService() {
 
     override fun onNewToken(token: String) {
         Log.i(TAG, "FCM registration token refreshed")
         LocalPreferences(this).fcmToken = token
+        if (FirebaseAuth.getInstance().currentUser != null) {
+            CoroutineScope(Dispatchers.IO).launch {
+                DeviceRegistration.registerCurrentToken()
+            }
+        }
     }
 
     override fun onMessageReceived(message: RemoteMessage) {

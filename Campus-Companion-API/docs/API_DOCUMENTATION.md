@@ -57,6 +57,8 @@ Every error, from every endpoint, has this shape:
 | POST   | `/api/auth/profile`          | Required | Create (first login) or update the signed-in user's profile. |
 | GET    | `/api/users/me`              | Required | Fetch the signed-in user's profile. `404` if `POST /api/auth/profile` was never called. |
 | PUT    | `/api/users/me/settings`     | Required | Update settings (currently `preferredLanguage`). |
+| PUT    | `/api/users/me/photo`        | Required | Save the Firebase Storage download URL for the profile photo. `photoUrl` must start with `https://`. |
+| PUT    | `/api/users/me/device`       | Required | Save this device's FCM token. Sends one confirmation push when the token changes. |
 
 **POST /api/auth/profile**
 ```json
@@ -65,7 +67,18 @@ Every error, from every endpoint, has this shape:
 
 // 200 Response
 { "uid": "abc123", "name": "Khumo-Thato Chabeli", "email": "student@example.ac.za",
-  "preferredLanguage": "en", "createdAt": 1730000000000, "updatedAt": 1730000000000 }
+  "preferredLanguage": "en", "createdAt": 1730000000000, "updatedAt": 1730000000000,
+  "photoUrl": null, "fcmToken": null }
+```
+
+**PUT /api/users/me/photo**
+```json
+{ "photoUrl": "https://firebasestorage.googleapis.com/v0/b/campus-companion-d4052.firebasestorage.app/o/profiles%2Fabc123%2Favatar.jpg?alt=media" }
+```
+
+**PUT /api/users/me/device**
+```json
+{ "fcmToken": "device-registration-token" }
 ```
 
 ### Campus Locations (Campus Navigator)

@@ -26,6 +26,12 @@ interface CampusCompanionApi {
     @PUT("api/users/me/settings")
     suspend fun updateSettings(@Body body: UpdateSettingsRequest): UserProfile
 
+    @PUT("api/users/me/photo")
+    suspend fun updatePhoto(@Body body: PhotoUrlRequest): UserProfile
+
+    @PUT("api/users/me/device")
+    suspend fun registerDevice(@Body body: DeviceRegistrationRequest): UserProfile
+
     @GET("api/locations")
     suspend fun getLocations(@Query("category") category: String? = null): List<CampusLocation>
 

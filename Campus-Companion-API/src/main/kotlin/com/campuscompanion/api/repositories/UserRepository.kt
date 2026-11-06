@@ -38,6 +38,8 @@ class UserRepository {
         val now = System.currentTimeMillis()
         val createdAt = if (existing.exists()) existing.getLong("createdAt") ?: now else now
 
+        val photoUrl = if (existing.exists()) existing.getString("photoUrl") else null
+        val fcmToken = if (existing.exists()) existing.getString("fcmToken") else null
         val data = mapOf(
             "uid" to uid,
             "name" to name,
@@ -46,9 +48,37 @@ class UserRepository {
             "createdAt" to createdAt,
             "updatedAt" to now
         )
-        docRef.set(data).get()
+        docRef.set(data, com.google.cloud.firestore.SetOptions.merge()).get()
 
-        UserProfile(uid, name, email, preferredLanguage, createdAt, now)
+        UserProfile(uid, name, email, preferredLanguage, createdAt, now, photoUrl, fcmToken)
+    }
+
+    /** Stores the Firebase Storage download URL for the user's profile photo. */
+    suspend fun updatePhotoUrl(uid: String, photoUrl: String): UserProfile = withContext(Dispatchers.IO) {
+        val docRef = collection().document(uid)
+        docRef.set(
+            mapOf(
+                "photoUrl" to photoUrl,
+                "updatedAt" to System.currentTimeMillis()
+            ),
+            com.google.cloud.firestore.SetOptions.merge()
+        ).get()
+        docRef.get().get().toUserProfile()
+            ?: throw IllegalStateException("No profile found for uid=$uid. Call POST /api/auth/profile first.")
+    }
+
+    /** Stores the device FCM token so the API can send this user a push alert. */
+    suspend fun updateFcmToken(uid: String, fcmToken: String): UserProfile = withContext(Dispatchers.IO) {
+        val docRef = collection().document(uid)
+        docRef.set(
+            mapOf(
+                "fcmToken" to fcmToken,
+                "updatedAt" to System.currentTimeMillis()
+            ),
+            com.google.cloud.firestore.SetOptions.merge()
+        ).get()
+        docRef.get().get().toUserProfile()
+            ?: throw IllegalStateException("No profile found for uid=$uid. Call POST /api/auth/profile first.")
     }
 
     /** Partial update used by the settings screen (only touches provided fields). */
@@ -69,7 +99,9 @@ class UserRepository {
             email = getString("email") ?: "",
             preferredLanguage = getString("preferredLanguage") ?: SupportedLanguage.DEFAULT,
             createdAt = getLong("createdAt") ?: 0L,
-            updatedAt = getLong("updatedAt") ?: 0L
+            updatedAt = getLong("updatedAt") ?: 0L,
+            photoUrl = getString("photoUrl"),
+            fcmToken = getString("fcmToken")
         )
     }
 }

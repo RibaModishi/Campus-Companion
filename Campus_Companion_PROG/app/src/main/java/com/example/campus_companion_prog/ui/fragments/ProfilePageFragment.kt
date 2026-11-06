@@ -1,24 +1,31 @@
 package com.example.campus_companion_prog.ui.fragments
 
 import android.content.Intent
-import android.text.InputType
+import android.graphics.BitmapFactory
+import android.net.Uri
 import android.os.Bundle
+import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.example.campus_companion_prog.R
 import com.example.campus_companion_prog.data.AuthRepository
 import com.example.campus_companion_prog.data.CampusRepository
+import com.example.campus_companion_prog.data.ProfilePhotoRepository
 import com.example.campus_companion_prog.databinding.FragmentProfilepageBinding
 import com.example.campus_companion_prog.ui.activities.LaunchActivity
 import com.example.campus_companion_prog.ui.activities.MainActivity
 import com.example.campus_companion_prog.ui.activities.SettingsActivity
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.net.URL
 
 class ProfilePageFragment : Fragment() {
 
@@ -26,6 +33,11 @@ class ProfilePageFragment : Fragment() {
     private val binding get() = _binding!!
     private val authRepository = AuthRepository()
     private val campusRepository = CampusRepository()
+    private val photoRepository = ProfilePhotoRepository()
+
+    private val pickPhoto = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) uploadPhoto(uri)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -48,7 +60,7 @@ class ProfilePageFragment : Fragment() {
             startActivity(intent)
         }
 
-        binding.btnEditAvatar.setOnClickListener { showPhotoNotice() }
+        binding.btnEditAvatar.setOnClickListener { pickPhoto.launch("image/*") }
         binding.menuEditProfile.setOnClickListener { editDisplayName() }
 
         binding.menuSavedItems.setOnClickListener {
@@ -59,7 +71,7 @@ class ProfilePageFragment : Fragment() {
             (activity as? MainActivity)?.navigateToTab(R.id.nav_alerts)
         }
 
-        binding.menuChangePhoto.setOnClickListener { showPhotoNotice() }
+        binding.menuChangePhoto.setOnClickListener { pickPhoto.launch("image/*") }
 
         binding.menuLogout.setOnClickListener { logOut() }
 
@@ -80,6 +92,7 @@ class ProfilePageFragment : Fragment() {
                 binding.tvUserName.text = profile.name
                 binding.tvUserEmail.text = profile.email
                 binding.tvUserInitials.text = initialsFor(profile.name)
+                profile.photoUrl?.let { showPhoto(it) }
             }
             campusRepository.getFavourites().onSuccess { favourites ->
                 binding.tvStatSavedCount.text = favourites.orEmpty().size.toString()
@@ -115,8 +128,46 @@ class ProfilePageFragment : Fragment() {
             .show()
     }
 
-    private fun showPhotoNotice() {
-        Toast.makeText(requireContext(), getString(R.string.profile_photo_later), Toast.LENGTH_LONG).show()
+    private fun uploadPhoto(uri: Uri) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val downloadUrl = photoRepository.uploadAvatar(uri)
+                authRepository.savePhotoUrl(downloadUrl)
+                    .onSuccess {
+                        showPhoto(downloadUrl)
+                        Toast.makeText(requireContext(), getString(R.string.profile_photo_saved), Toast.LENGTH_SHORT).show()
+                    }
+                    .onFailure { error ->
+                        Toast.makeText(
+                            requireContext(),
+                            error.message ?: getString(R.string.profile_photo_failed),
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+            } catch (ex: Exception) {
+                Toast.makeText(
+                    requireContext(),
+                    ex.message ?: getString(R.string.profile_photo_failed),
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+    }
+
+    private fun showPhoto(url: String) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val bitmap = withContext(Dispatchers.IO) {
+                try {
+                    URL(url).openStream().use { BitmapFactory.decodeStream(it) }
+                } catch (ex: Exception) {
+                    null
+                }
+            }
+            if (bitmap != null && _binding != null) {
+                binding.ivAvatar.setImageBitmap(bitmap)
+                binding.ivAvatar.visibility = View.VISIBLE
+            }
+        }
     }
 
     private fun logOut() {

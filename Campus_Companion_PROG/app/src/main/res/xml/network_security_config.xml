@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Allows cleartext HTTP to the host machine so the emulator can reach the local Ktor API. -->
+<!-- Local API is plain HTTP. Emulator uses 10.0.2.2; a phone on the same Wi-Fi uses the PC's LAN address. -->
 <network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
     <domain-config cleartextTrafficPermitted="true">
         <domain includeSubdomains="true">10.0.2.2</domain>
         <domain includeSubdomains="true">localhost</domain>

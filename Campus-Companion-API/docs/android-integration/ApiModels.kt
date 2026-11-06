@@ -15,7 +15,9 @@ data class UserProfile(
     val email: String,
     val preferredLanguage: String,
     val createdAt: Long,
-    val updatedAt: Long
+    val updatedAt: Long,
+    val photoUrl: String? = null,
+    val fcmToken: String? = null
 )
 
 data class UpsertProfileRequest(
@@ -26,6 +28,14 @@ data class UpsertProfileRequest(
 
 data class UpdateSettingsRequest(
     val preferredLanguage: String? = null
+)
+
+data class PhotoUrlRequest(
+    val photoUrl: String
+)
+
+data class DeviceRegistrationRequest(
+    val fcmToken: String
 )
 
 data class CampusLocation(

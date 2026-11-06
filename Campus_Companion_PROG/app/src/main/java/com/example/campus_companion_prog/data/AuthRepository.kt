@@ -1,6 +1,7 @@
 package com.example.campus_companion_prog.data
 
 import android.util.Log
+import com.example.campus_companion_prog.api.PhotoUrlRequest
 import com.example.campus_companion_prog.api.RetrofitClient
 import com.example.campus_companion_prog.api.UpdateSettingsRequest
 import com.example.campus_companion_prog.api.UpsertProfileRequest
@@ -66,6 +67,7 @@ class AuthRepository(
 
             Log.i(TAG, "Firebase account created — upserting API profile")
             val profile = syncProfileOrLocal(user, name)
+            DeviceRegistration.registerCurrentToken()
             Log.i(TAG, "Profile ready")
             Result.success(profile)
         } catch (ex: TimeoutCancellationException) {
@@ -104,6 +106,7 @@ class AuthRepository(
             }
 
             val profile = syncProfileOrLocal(user, nameOverride = null)
+            DeviceRegistration.registerCurrentToken()
             Log.i(TAG, "Sign-in completed")
             Result.success(profile)
         } catch (ex: TimeoutCancellationException) {
@@ -181,6 +184,22 @@ class AuthRepository(
             Result.failure(apiFailure(ex))
         } catch (ex: Exception) {
             Result.failure(IllegalStateException(ex.message ?: "Could not update settings."))
+        }
+    }
+
+    /** Persists a Firebase Storage download URL on the signed-in profile. */
+    suspend fun savePhotoUrl(photoUrl: String): Result<UserProfile> {
+        if (!isSignedIn()) {
+            return Result.failure(IllegalStateException("Not signed in."))
+        }
+        return try {
+            Result.success(
+                RetrofitClient.api.updatePhoto(PhotoUrlRequest(photoUrl))
+            )
+        } catch (ex: HttpException) {
+            Result.failure(apiFailure(ex))
+        } catch (ex: Exception) {
+            Result.failure(IllegalStateException(ex.message ?: "Could not save photo."))
         }
     }
 

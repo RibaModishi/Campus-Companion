@@ -6,6 +6,7 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseOptions
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.cloud.FirestoreClient
+import com.google.firebase.messaging.FirebaseMessaging
 import org.slf4j.LoggerFactory
 import java.io.File
 import java.io.FileInputStream
@@ -58,6 +59,17 @@ object FirebaseConfig {
                     "(see firebase-service-account.example.json) or set FIREBASE_CREDENTIALS_PATH."
             )
         return FirebaseAuth.getInstance(initialisedApp)
+    }
+
+    /** Cloud Messaging handle, used to send push alerts to registered devices. */
+    fun messaging(): FirebaseMessaging {
+        val initialisedApp = app
+            ?: throw IllegalStateException(
+                "Firebase Messaging is not available: $initError. " +
+                    "Place a valid firebase-service-account.json in the project root " +
+                    "(see firebase-service-account.example.json) or set FIREBASE_CREDENTIALS_PATH."
+            )
+        return FirebaseMessaging.getInstance(initialisedApp)
     }
 
     private fun initialiseIfNeeded(): FirebaseApp? {

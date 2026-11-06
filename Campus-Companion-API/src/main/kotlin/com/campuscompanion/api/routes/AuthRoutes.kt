@@ -1,9 +1,13 @@
 package com.campuscompanion.api.routes
 
+import com.campuscompanion.api.models.DeviceRegistrationRequest
+import com.campuscompanion.api.models.PhotoUrlRequest
 import com.campuscompanion.api.models.UpsertProfileRequest
 import com.campuscompanion.api.plugins.requireUid
 import com.campuscompanion.api.repositories.UserRepository
+import com.campuscompanion.api.services.PushNotificationService
 import com.campuscompanion.api.util.Validation
+import org.slf4j.LoggerFactory
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.request.receive
 import io.ktor.server.response.respond
@@ -22,6 +26,8 @@ import io.ktor.server.routing.put
  * the user's SSO token."
  */
 fun Route.authRoutes(userRepository: UserRepository) {
+    val pushNotifications = PushNotificationService()
+    val logger = LoggerFactory.getLogger("AuthRoutes")
 
     post("/api/auth/profile") {
         val uid = call.requireUid()
@@ -51,6 +57,34 @@ fun Route.authRoutes(userRepository: UserRepository) {
         language?.let { Validation.requireValidLanguage(it) }
 
         val profile = userRepository.updateSettings(uid, language)
+        call.respond(HttpStatusCode.OK, profile)
+    }
+
+    put("/api/users/me/photo") {
+        val uid = call.requireUid()
+        val body = call.receive<PhotoUrlRequest>()
+        val photoUrl = body.photoUrl.trim()
+        if (!photoUrl.startsWith("https://")) {
+            throw com.campuscompanion.api.util.BadRequestException("photoUrl must be an https download URL.")
+        }
+        val profile = userRepository.updatePhotoUrl(uid, photoUrl)
+        call.respond(HttpStatusCode.OK, profile)
+    }
+
+    put("/api/users/me/device") {
+        val uid = call.requireUid()
+        val body = call.receive<DeviceRegistrationRequest>()
+        val token = body.fcmToken.trim()
+        Validation.requireNonBlank(token, "fcmToken")
+        val previousToken = userRepository.findByUid(uid)?.fcmToken
+        val profile = userRepository.updateFcmToken(uid, token)
+        if (previousToken != token) {
+            try {
+                pushNotifications.sendCampusAlert(token)
+            } catch (ex: Exception) {
+                logger.warn("Device token saved but push was not delivered: {}", ex.message)
+            }
+        }
         call.respond(HttpStatusCode.OK, profile)
     }
 }
