@@ -51,8 +51,7 @@ The project consists of an Android client and a Kotlin/Ktor REST API. Firebase A
 
 | Evidence | Link |
 | :--- | :--- |
-| API-first demo script (3â€“5 min, physical phone) | [`Campus-Companion-API/docs/DEMO_VIDEO_CHECKLIST.md`](Campus-Companion-API/docs/DEMO_VIDEO_CHECKLIST.md) |
-| Video demo (unlisted) | [https://youtu.be/P7ZJTaKgDWU](https://youtu.be/P7ZJTaKgDWU) â€” **re-record using the API-first script** if the current cut is long / Auth-heavy |
+| Video demo (unlisted) | [https://www.youtube.com/watch?v=1zhmdv3RFGA](https://www.youtube.com/watch?v=1zhmdv3RFGA)  |
 | API documentation | [`Campus-Companion-API/docs/API_DOCUMENTATION.md`](Campus-Companion-API/docs/API_DOCUMENTATION.md) |
 | Postman collection | [`Campus-Companion-API/postman/CampusCompanion.postman_collection.json`](Campus-Companion-API/postman/CampusCompanion.postman_collection.json) |
 | API evidence (`/health`, sample responses) | [`Campus-Companion-API/docs/evidence/`](Campus-Companion-API/docs/evidence/) |
