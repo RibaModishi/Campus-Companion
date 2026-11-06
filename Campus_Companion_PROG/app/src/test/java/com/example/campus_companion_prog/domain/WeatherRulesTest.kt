@@ -93,4 +93,25 @@ class WeatherRulesTest {
     fun indoorEventHasNoWarning() {
         assertNull(WeatherRules.eventWeatherIndicator(event(outdoor = false), "RAIN"))
     }
+
+    @Test
+    fun coldPrefersIndoorLocations() {
+        assertTrue(WeatherRules.isSuitable(location(indoor = true), "COLD"))
+        assertFalse(WeatherRules.isSuitable(location(indoor = false), "COLD"))
+    }
+
+    @Test
+    fun windPrefersIndoorOrCovered() {
+        assertTrue(WeatherRules.isSuitable(location(indoor = true), "WIND"))
+        assertTrue(WeatherRules.isSuitable(location(covered = true), "WIND"))
+        assertFalse(WeatherRules.isSuitable(location(), "WIND"))
+    }
+
+    @Test
+    fun lessSuitableWhenOutdoorAndUncoveredInRain() {
+        assertEquals(
+            WeatherRules.STATUS_LESS_SUITABLE,
+            WeatherRules.locationStatus(location(indoor = false, covered = false), "RAIN")
+        )
+    }
 }

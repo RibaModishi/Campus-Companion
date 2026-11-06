@@ -1,4 +1,4 @@
-# Campus Companion
+﻿# Campus Companion
 
 Campus Companion is a student-focused mobile and backend project that brings useful campus services into one app. Students can use it to find places around campus, discover events, check weather-based suggestions, and save things they want to come back to later.
 
@@ -19,11 +19,16 @@ The project includes an Android application and a Kotlin/Ktor backend API. Fireb
 - [Android Frontend Architecture](#android-frontend-architecture)
 - [Repository Structure](#repository-structure)
 - [Offline Capability and Synchronisation](#offline-capability-and-synchronisation)
+- [Blob Storage (Profile Photos)](#blob-storage-profile-photos)
+- [Release Notes and Play Store Readiness](#release-notes-and-play-store-readiness)
+- [AI-use Write-up](#ai-use-write-up)
 - [Version Control Strategy](#version-control-strategy)
 - [GitHub Actions Automation](#github-actions-automation)
 - [Setup and Prerequisites](#setup-and-prerequisites)
 - [Running Locally](#running-locally)
 - [Screenshots and Evidence](#screenshots-and-evidence)
+- [Team Responsibilities](#team-responsibilities)
+- [References (IIE Harvard)](#references-iie-harvard)
 
 ---
 
@@ -31,11 +36,11 @@ The project includes an Android application and a Kotlin/Ktor backend API. Fireb
 
 Campus Companion gives students one place to:
 
-1. **Discover the campus** — find lecture halls, facilities, and other useful locations.
-2. **Find events and opportunities** — browse, search, and save campus events.
-3. **Make weather-aware decisions** — use current weather information to decide whether activities are better indoors or outdoors.
-4. **Manage their own experience** — update profile settings, language preferences, notifications, and saved items.
-5. **Keep using the app when offline** — favourite actions are saved locally and synced later.
+1. **Discover the campus** â€” find lecture halls, facilities, and other useful locations.
+2. **Find events and opportunities** â€” browse, search, and save campus events.
+3. **Make weather-aware decisions** â€” use current weather information to decide whether activities are better indoors or outdoors.
+4. **Manage their own experience** â€” update profile settings, language preferences, notifications, and saved items.
+5. **Keep using the app when offline** â€” favourite actions are saved locally and synced later.
 
 The project consists of an Android client and a Kotlin/Ktor REST API. Firebase Authentication handles user identity, Firebase Admin SDK validates protected requests, and Firestore stores shared application data.
 
@@ -47,14 +52,17 @@ The project consists of an Android client and a Kotlin/Ktor REST API. Firebase A
 
 | Evidence | Link |
 | :--- | :--- |
-| API-first demo script (3–5 min, physical phone) | [`Campus-Companion-API/docs/DEMO_VIDEO_CHECKLIST.md`](Campus-Companion-API/docs/DEMO_VIDEO_CHECKLIST.md) |
-| Video demo (unlisted) | [https://youtu.be/P7ZJTaKgDWU](https://youtu.be/P7ZJTaKgDWU) — **re-record using the API-first script** if the current cut is long / Auth-heavy |
+| API-first demo script (3â€“5 min, physical phone) | [`Campus-Companion-API/docs/DEMO_VIDEO_CHECKLIST.md`](Campus-Companion-API/docs/DEMO_VIDEO_CHECKLIST.md) |
+| Video demo (unlisted) | [https://youtu.be/P7ZJTaKgDWU](https://youtu.be/P7ZJTaKgDWU) â€” **re-record using the API-first script** if the current cut is long / Auth-heavy |
 | API documentation | [`Campus-Companion-API/docs/API_DOCUMENTATION.md`](Campus-Companion-API/docs/API_DOCUMENTATION.md) |
 | Postman collection | [`Campus-Companion-API/postman/CampusCompanion.postman_collection.json`](Campus-Companion-API/postman/CampusCompanion.postman_collection.json) |
 | API evidence (`/health`, sample responses) | [`Campus-Companion-API/docs/evidence/`](Campus-Companion-API/docs/evidence/) |
 | Screenshots (app + API tooling) | [`Campus-Companion-API/docs/screenshots/`](Campus-Companion-API/docs/screenshots/) |
 | Handover | [`Campus-Companion-API/docs/HANDOVER.md`](Campus-Companion-API/docs/HANDOVER.md) |
 | Phone `API_BASE_URL` setup | [`Campus_Companion_PROG/local.properties.example`](Campus_Companion_PROG/local.properties.example) |
+| Release notes (since prototype) | [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) |
+| Play Store readiness | [`docs/PLAY_STORE_READINESS.md`](docs/PLAY_STORE_READINESS.md) |
+| AI-use write-up | [`docs/AI_USE_WRITEUP.md`](docs/AI_USE_WRITEUP.md) |
 
 ---
 
@@ -67,6 +75,7 @@ The project consists of an Android client and a Kotlin/Ktor REST API. Firebase A
 - Weather-aware recommendations and event information.
 - Saved events and locations.
 - Offline favourite writes using Room and WorkManager.
+- Profile photo upload via Ktor API blob storage (`POST /api/users/me/avatar`).
 - Localisation for English, isiZulu, and Afrikaans.
 - Firebase Cloud Messaging support for campus notifications.
 - REST endpoints for users, events, locations, favourites, weather, and health checks.
@@ -83,9 +92,11 @@ The app uses live weather information to make campus information more useful. It
 
 For example, outdoor activities can be highlighted when the weather is suitable, while indoor options can be more useful when conditions are not ideal. This makes the app more helpful than a simple list of campus locations.
 
+**Owner (Orearabetse Riba):** Android domain rules live in `WeatherRules`. Suitability considers rain, heat, cold, wind, and clear conditions against indoor, covered, and air-conditioning flags on each location. Marker colours and labels update on Navigate so students can scan the campus map quickly. Unit tests in `WeatherRulesTest` lock the expected behaviour for markers and CI.
+
 ### Weather-aware event information
 
-Weather is also considered when events are displayed. Outdoor events can include weather context so students know what to expect before deciding to attend. This connects the events feature with the weather feature in a practical way.
+Weather is also considered when events are displayed. Outdoor events can include weather context so students know what to expect before deciding to attend. This connects the events feature with the weather feature in a practical way. The same owner keeps Android banners aligned with API recommendation responses such as `GET /api/recommendations/events-weather`.
 
 ### Campus maps and navigation
 
@@ -219,15 +230,50 @@ The authentication screens use Firebase Auth. Retrofit attaches the Firebase ID 
 
 ## Offline Capability and Synchronisation
 
-Favourite writes use an offline-first approach:
+**Owner: Orearabetse Riba.** Favourite writes use an offline-first approach so students do not lose saves when campus Wi-Fi drops:
 
 1. The app attempts `POST /api/favourites`.
-2. If a network error occurs, `PendingSyncActionEntity` stores the action in Room.
-3. `FavouriteSyncWorker` waits for `NetworkType.CONNECTED`.
+2. If a network error occurs, `PendingSyncActionEntity` stores the action in Room (SQLite abstraction).
+3. `FavouriteSyncWorker` (WorkManager) waits for `NetworkType.CONNECTED`.
 4. The worker sends queued actions to `/api/favourites/sync`.
 5. Successful actions are removed from the queue and the UI stays responsive.
 
-Relevant classes include `FavouriteOfflineRepository`, `AppDatabase`, and `FavouriteSyncWorker`.
+Relevant classes include `FavouriteOfflineRepository`, `SyncActionMapper`, `AppDatabase`, and `FavouriteSyncWorker`. Demo path: airplane mode â†’ save â†’ reconnect â†’ confirm Saved list and empty pending queue.
+
+---
+
+## Blob Storage (Profile Photos)
+
+**Owner: Orearabetse Riba** (Final POE learning objective: blob storage).
+
+Profile photos use **blob/object storage on the custom Ktor API** (not Firestore documents, and not Firebase Storage — so no Blaze billing). Flow:
+
+1. Student picks an image from Settings or Profile.
+2. Android sends multipart `POST /api/users/me/avatar` (field name `file`).
+3. The API validates type/size, writes bytes under `uploads/avatars/{uid}.*`, and stores only the public `photoUrl` on the Firestore user profile.
+4. The image is served from `GET /uploads/avatars/...`; Coil loads it in the UI (initials remain the fallback).
+
+Structured profile fields (name, email, language) stay in Firestore via the API. **Binary blobs stay on the API host** — a clean split between NoSQL metadata and blob storage, and stronger own-API evidence for markers.
+
+---
+
+## Release Notes and Play Store Readiness
+
+**Owner: Orearabetse Riba.**
+
+| Deliverable | Path |
+| :--- | :--- |
+| Formal release notes (since prototype) | [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) |
+| Play Store readiness checklist + signing | [`docs/PLAY_STORE_READINESS.md`](docs/PLAY_STORE_READINESS.md) |
+| Store screenshots / signed APK folder | [`docs/play-store/`](docs/play-store/) — signed APK included; phone screenshots still to capture |
+
+Minimum Play evidence for markers: signed production APK or AAB, promotional phone screenshots, custom icon. Do not commit keystores or signing passwords.
+
+---
+
+## AI-use Write-up
+
+If generative AI was used during Final POE work, the transparent narrative (â‰¤500 words) is in [`docs/AI_USE_WRITEUP.md`](docs/AI_USE_WRITEUP.md). It explains code generation, bug fixing, documentation support, and how tools were cited in IIE Harvard style.
 
 ---
 
@@ -269,6 +315,8 @@ flowchart TD
 
 This makes sure that backend tests pass and that the Android project can still build before changes are merged. Postman checks can still be used for manual API testing, but they support the automated pipeline rather than replacing it.
 
+**Riba testing focus:** Android unit tests cover weather rules, auth input validation, and offline sync request mapping. API `ValidationTest` covers server-side payload rules. Integration evidence (Newman/Postman) lives under `Campus-Companion-API/docs/evidence/`.
+
 ---
 
 ## Setup and Prerequisites
@@ -296,19 +344,19 @@ cd Campus-Companion-API
 # Seed sample locations and events
 ./gradlew seed
 
-# Health check — proves your own API is up
+# Health check â€” proves your own API is up
 curl http://localhost:8090/health
 ```
 
 Default API address: `http://localhost:8090`.
 
-### Physical phone → API (Part 2 demo)
+### Physical phone â†’ API (Part 2 demo)
 
 1. Keep the API running on the PC.
 2. Copy [`Campus_Companion_PROG/local.properties.example`](Campus_Companion_PROG/local.properties.example) to `Campus_Companion_PROG/local.properties`.
 3. Set `API_BASE_URL=http://<PC_WIFI_IPV4>:8090/` (not `10.0.2.2`).
-4. Rebuild and install on a **physical phone** on the same Wi‑Fi.
-5. Follow [`Campus-Companion-API/docs/DEMO_VIDEO_CHECKLIST.md`](Campus-Companion-API/docs/DEMO_VIDEO_CHECKLIST.md) — lead with `/health` or Postman, then Navigate / Events / Saved.
+4. Rebuild and install on a **physical phone** on the same Wi-Fi.
+5. Follow [`Campus-Companion-API/docs/DEMO_VIDEO_CHECKLIST.md`](Campus-Companion-API/docs/DEMO_VIDEO_CHECKLIST.md) â€” lead with `/health` or Postman, then Navigate / Events / Saved.
 
 For backend-only testing, `AUTH_ENABLED=false` can be used with the documented debug UID option. Keep authentication enabled for demonstrations and deployments.
 
@@ -322,9 +370,9 @@ Manual API tests: import [`Campus-Companion-API/postman/CampusCompanion.postman_
 | :--- | :---: | :--- |
 | Health (live browser) | <img width="480" alt="GET /health live" src="Campus-Companion-API/docs/screenshots/api-health-live.png" /> | Live `GET /health` from the running Ktor process |
 | Health (annotated) | <img width="480" alt="GET /health" src="Campus-Companion-API/docs/screenshots/api-health-browser.png" /> | Annotated `GET /health` panel for README clarity |
-| Postman Health | <img width="480" alt="Postman health" src="Campus-Companion-API/docs/screenshots/postman-health-200.png" /> | Live `GET /health` → **200 OK** (`status: ok`) |
-| Postman Locations | <img width="480" alt="Postman locations" src="Campus-Companion-API/docs/screenshots/postman-locations-200.png" /> | Live `GET /api/locations` → **200 OK** (feeds Navigate) |
-| Postman events-weather | <img width="480" alt="events-weather" src="Campus-Companion-API/docs/screenshots/postman-events-weather-200.png" /> | Live `GET /api/recommendations/events-weather?mockCondition=RAIN` → **200 OK** |
+| Postman Health | <img width="480" alt="Postman health" src="Campus-Companion-API/docs/screenshots/postman-health-200.png" /> | Live `GET /health` â†’ **200 OK** (`status: ok`) |
+| Postman Locations | <img width="480" alt="Postman locations" src="Campus-Companion-API/docs/screenshots/postman-locations-200.png" /> | Live `GET /api/locations` â†’ **200 OK** (feeds Navigate) |
+| Postman events-weather | <img width="480" alt="events-weather" src="Campus-Companion-API/docs/screenshots/postman-events-weather-200.png" /> | Live `GET /api/recommendations/events-weather?mockCondition=RAIN` â†’ **200 OK** |
 | Newman collection run | <img width="720" alt="Newman summary" src="Campus-Companion-API/docs/screenshots/newman-collection-summary.png" /> | Full collection run: **25 requests, 0 failed tests** |
 | JSON samples | [`Campus-Companion-API/docs/evidence/`](Campus-Companion-API/docs/evidence/) | Sample bodies + live response JSON under `evidence/newman/views/` |
 
@@ -345,6 +393,40 @@ Manual API tests: import [`Campus-Companion-API/postman/CampusCompanion.postman_
 
 | Owner | Area |
 | :--- | :--- |
-| Khumo-Thato Chabeli | Kotlin/Ktor backend, Firestore, Firebase Auth validation, REST endpoints, seed data, API documentation, and Postman evidence |
+| Khumo-Thato Chabeli | Firebase Authentication and authenticated accounts; Firestore NoSQL via the Ktor API; Firebase ID-token validation; FCM push notifications; biometric auth integration support; backend/API deployment and cloud-data evidence; REST endpoints, seed data, API docs, and Postman. **Blob storage:** team uses API file blobs (`POST /api/users/me/avatar` → `uploads/avatars/`), not Firebase Storage (avoids Blaze billing). |
 | Khensani Maluleke | Android UI/UX, screens, navigation, design system, README, and screenshots |
-| Orearabetse Riba | Domain models/DTOs, weather recommendation rules, validation, tests, and Android/API integration |
+| Orearabetse Riba | Offline actions and synchronisation after reconnect; weather-aware recommendations and event suitability rules; input validation and error handling; unit tests and integration evidence; release notes since prototype; Play Store readiness checklist and signed production APK coordination; AI-use write-up; profile-photo blob upload on the Ktor API (with Khumo); IIE Harvard references on owned README sections and code comments |
+
+Final deployment commit on `main` must be tagged **`Final POE`**.
+
+---
+
+## References (IIE Harvard)
+
+References below support **Orearabetse Riba's** Final POE sections (offline sync, weather rules, validation/testing, blob storage, Play Store readiness, and AI documentation). Format follows IIE Harvard for websites and YouTube.
+
+Android Developers. 2023. *Schedule tasks with WorkManager*. [Online]. Available at: https://developer.android.com/topic/libraries/architecture/workmanager [Accessed: 6 November 2026].
+
+Android Developers. 2024. *Save data in a local database using Room*. [Online]. Available at: https://developer.android.com/training/data-storage/room [Accessed: 6 November 2026].
+
+Android Developers. 2024. *Test your app*. [Online]. Available at: https://developer.android.com/training/testing [Accessed: 6 November 2026].
+
+Android Developers. 2024. *Publish your app*. [Online]. Available at: https://developer.android.com/studio/publish [Accessed: 6 November 2026].
+
+CodingWithMitch. 2019. *Room Persistence Library - Intro*. [Online video]. Available at: https://www.youtube.com/watch?v=Vsdt6ukcw0s [Accessed: 6 November 2026].
+
+Cursor. 2025. *Cursor â€“ The AI Code Editor*. [Online]. Available at: https://cursor.com [Accessed: 6 November 2026].
+
+Firebase. 2024. *Firebase Cloud Messaging*. [Online]. Available at: https://firebase.google.com/docs/cloud-messaging [Accessed: 6 November 2026].
+
+Ktor. 2024. *Handling multipart form data*. [Online]. Available at: https://ktor.io/docs/server-requests.html#form_data [Accessed: 6 November 2026].
+
+Ktor. 2024. *Serving static content*. [Online]. Available at: https://ktor.io/docs/server-static-content.html [Accessed: 6 November 2026].
+
+Stevdza-San. 2021. *Upload Image to Server - Retrofit | Multipart*. [Online video]. Available at: https://www.youtube.com/watch?v=UDh_sV08DwY [Accessed: 6 November 2026].
+
+Google Developers. 2020. *WorkManager: Easy, Deferred Background Work (Android Dev Summit '19)*. [Online video]. Available at: https://www.youtube.com/watch?v=zhszywQt26A [Accessed: 6 November 2026].
+
+Google Play Console Help. 2024. *Use Play App Signing*. [Online]. Available at: https://support.google.com/googleplay/android-developer/answer/9842756 [Accessed: 6 November 2026].
+
+OpenWeather. 2024. *Current weather data*. [Online]. Available at: https://openweathermap.org/current [Accessed: 6 November 2026].

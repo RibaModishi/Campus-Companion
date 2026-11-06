@@ -1,10 +1,8 @@
-# Demo video — API-first (Part 2 feedback)
+# Demo video — Final POE (physical phone)
 
-Marker feedback: **demonstrate more on your own API**, use a **physical phone**, keep the video **short**.
+Marker expectations: **physical phone**, **own Ktor API** visible, **professional voice-over**, cover required Final POE flows. Keep **~5–8 minutes** (tight; do not pad).
 
-**Target length: 3–5 minutes.** Lead with the Ktor API, not a long Firebase Auth tour.
-
-When done: upload YouTube **unlisted**, paste the link in the root README under **Additional evidence**.
+When done: upload YouTube **unlisted**, paste the link in the root README under **Additional evidence**. Tag the final commit **`Final POE`**.
 
 ---
 
@@ -21,56 +19,64 @@ When done: upload YouTube **unlisted**, paste the link in the root README under 
    (Not `10.0.2.2` — that is emulator-only.)
 6. Rebuild/install the app on a **physical phone** (USB)
 7. Optional: Postman open with collection imported, `baseUrl` set
+8. Confirm API can write `Campus-Companion-API/uploads/avatars/` (created automatically)
+9. Have a second account or biometric ready for auth segment
 
 ---
 
 ## Recording order (say + click)
 
-### 1. Own API is running (15–20s) — start here
+### 1. Own API is running (20s) — start here
 
 **Show:** browser or Postman `GET /health` → status ok / JSON.
 
 **Say:** “This is our Ktor REST API. The Android app talks to this server for campus data — not to Firestore directly.”
 
-### 2. Navigate — locations from API (40s)
+### 2. Authentication + biometric (45s)
 
-**Clicks:** bottom nav → **Navigate** → wait for list/markers → open one location.
+**Clicks:** Sign in (email/password). If biometrics enabled: lock/background → reopen → biometric unlock. Briefly mention SSO-style identity via Firebase Auth + API profile sync.
 
-**Say:** “Navigate loads locations from `GET /api/locations` on our API.”
+**Say:** “Firebase Auth handles identity. After sign-in we sync the profile with our API. Biometric unlock uses the Android BiometricPrompt APIs.”
 
-### 3. Events — from API (40s)
+### 3. Navigate — locations from API (40s)
 
-**Clicks:** **Events** → scroll → open one (note outdoor weather banner if shown).
+**Clicks:** bottom nav → **Navigate** → wait for list/markers → open one location. Point at weather-coloured markers if visible.
 
-**Say:** “Events come from `GET /api/events`. Outdoor events can show weather context from our recommendations endpoint.”
+**Say:** “Navigate loads locations from `GET /api/locations`. Weather rules highlight indoor or outdoor suitability.”
 
-### 4. Favourites round-trip (45s)
+### 4. Events — from API + weather banner (40s)
 
-**Clicks:** Save location and/or event → **Saved** → show items → remove one.
+**Clicks:** **Events** → scroll → open outdoor event (weather banner if shown).
 
-**Say:** “Saved items use authenticated calls: `POST` and `DELETE /api/favourites` with the Firebase ID token.”
+**Say:** “Events come from `GET /api/events`. Outdoor events can show weather context from our recommendations.”
 
-### 5. Settings profile from API (20s)
+### 5. Favourites round-trip (40s)
 
-**Clicks:** **Settings** → point at name/email.
+**Clicks:** Save location and/or event → **Saved** → show items.
 
-**Say:** “Profile is loaded from `GET /api/users/me` on our API.”
+**Say:** “Saved items use authenticated calls on our API with the Firebase ID token.”
 
-### 6. Auth briefly (30s max)
+### 6. Offline sync (60s) — Riba feature
 
-**Clicks:** quick Sign out → Sign In (or Create Account if needed).
+**Clicks:** Enable airplane mode → save or remove a favourite → show offline message → disable airplane mode → wait for sync → confirm Saved list / no pending errors.
 
-**Say:** “Firebase Auth only handles identity. After sign-in we sync the profile with `POST /api/auth/profile`.”
+**Say:** “Offline actions are queued in Room and WorkManager syncs them to `/api/favourites/sync` when the network returns.”
 
-### 7. Optional Postman (15s)
+### 7. Settings + preferences + profile photo (45s)
 
-**Show:** one successful Locations or Favourites request in Postman.
+**Clicks:** **Settings** → show name/email from API → change language or a toggle → change profile photo (API blob upload).
 
-**Say:** “Same endpoints the app uses — documented in our Postman collection.”
+**Say:** “Settings load from `GET /api/users/me`. Profile photos upload to our API at `POST /api/users/me/avatar` — blob storage on our server, not Firestore.”
 
-### 8. Close (15s)
+### 8. Backend evidence (20s)
 
-**Say:** “GitHub has the Ktor module, API docs, Postman collection, and green CI. Team: Khensani UI, Khumo API, Orearabetse rules and integration. Thanks.”
+**Show:** Postman locations or Firestore console briefly, or health again.
+
+**Say:** “Same endpoints the app uses — documented in our Postman collection and GitHub evidence folder.”
+
+### 9. Close (15s)
+
+**Say:** “GitHub has the Ktor module, docs, green CI, release notes, and Play Store readiness checklist. Team: Khensani UI, Khumo API, Orearabetse offline, rules, tests and release. Thanks.”
 
 Stop. Do **not** pad with long Alerts tours or repeated scrolling.
 
@@ -80,11 +86,12 @@ Stop. Do **not** pad with long Alerts tours or repeated scrolling.
 
 ```
 /health (browser or Postman)
+→ Sign in (+ biometric if ready)
 → Navigate → open location
-→ Events → open event
-→ Save → Saved → Remove
-→ Settings (profile from API)
-→ brief Sign In
+→ Events → outdoor weather banner
+→ Save → Saved
+→ Airplane mode → save → reconnect → synced
+→ Settings (language / photo)
 → optional Postman
 → stop
 ```
@@ -93,7 +100,8 @@ Stop. Do **not** pad with long Alerts tours or repeated scrolling.
 
 ## Do not
 
-- Record mainly on the **emulator** (marker asked for a phone)
+- Record mainly on the **emulator** (brief requires a physical device)
 - Spend most of the video on Create Account / Firebase UI
 - Demo with API down (empty lists look like there is no custom API)
 - Use `10.0.2.2` on a physical phone
+- Skip offline sync or backend evidence

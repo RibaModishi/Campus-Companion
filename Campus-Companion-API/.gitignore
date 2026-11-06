@@ -29,6 +29,9 @@ Thumbs.db
 *.log
 logs/
 
+# Local profile-photo blob storage (uploaded at runtime)
+uploads/
+
 # Firebase Console default download names
 *-firebase-adminsdk-*.json
 

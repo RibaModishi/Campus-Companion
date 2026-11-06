@@ -39,6 +39,14 @@ class LocalPreferences(context: Context) {
             prefs.edit().putString(KEY_FCM, value).apply()
         }
 
+    /** Cached Ktor API avatar URL (`photoUrl` from GET /api/users/me) (Riba). */
+    var profilePhotoUrl: String?
+        get() = prefs.getString(KEY_PHOTO, null)
+        set(value) {
+            prefs.edit().putString(KEY_PHOTO, value).apply()
+            Log.d(TAG, "profilePhotoUrl updated")
+        }
+
     fun clearLocalCache() {
         appContext.cacheDir.listFiles()?.forEach { it.deleteRecursively() }
         Log.i(TAG, "Local preference cache cleared")
@@ -51,5 +59,6 @@ class LocalPreferences(context: Context) {
         private const val KEY_BIOMETRIC = "biometric_enabled"
         private const val KEY_LANG = "preferred_language"
         private const val KEY_FCM = "fcm_token"
+        private const val KEY_PHOTO = "profile_photo_url"
     }
 }

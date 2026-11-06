@@ -41,10 +41,31 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    val storeFilePath = localProperties.getProperty("STORE_FILE").orEmpty()
+    val storePassword = localProperties.getProperty("STORE_PASSWORD").orEmpty()
+    val keyAlias = localProperties.getProperty("KEY_ALIAS").orEmpty()
+    val keyPassword = localProperties.getProperty("KEY_PASSWORD").orEmpty()
+    val hasReleaseSigning = listOf(storeFilePath, storePassword, keyAlias, keyPassword)
+        .all { it.isNotBlank() }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(storeFilePath)
+                this.storePassword = storePassword
+                this.keyAlias = keyAlias
+                this.keyPassword = keyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
             optimization {
                 enable = false
+            }
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
             }
         }
     }
@@ -76,6 +97,7 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
     implementation(libs.firebase.messaging)
+    implementation(libs.coil)
     implementation(libs.kotlinx.coroutines.play.services)
     implementation(libs.kotlinx.coroutines.android)
 

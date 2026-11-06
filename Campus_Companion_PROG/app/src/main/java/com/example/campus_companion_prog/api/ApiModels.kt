@@ -13,7 +13,9 @@ data class UserProfile(
     val email: String,
     val preferredLanguage: String,
     val createdAt: Long,
-    val updatedAt: Long
+    val updatedAt: Long,
+    /** Absolute URL to the avatar blob served by the Ktor API (`/uploads/avatars/...`). */
+    val photoUrl: String? = null
 )
 
 data class UpsertProfileRequest(

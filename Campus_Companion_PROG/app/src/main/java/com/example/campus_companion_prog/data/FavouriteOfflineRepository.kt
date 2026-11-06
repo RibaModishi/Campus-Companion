@@ -10,7 +10,6 @@ import androidx.work.WorkManager
 import com.example.campus_companion_prog.api.CreateFavouriteRequest
 import com.example.campus_companion_prog.api.Favourite
 import com.example.campus_companion_prog.api.RetrofitClient
-import com.example.campus_companion_prog.api.SyncAction
 import com.example.campus_companion_prog.api.SyncRequest
 import com.example.campus_companion_prog.api.toApiError
 import com.example.campus_companion_prog.data.local.AppDatabase
@@ -20,8 +19,25 @@ import retrofit2.HttpException
 import java.io.IOException
 
 /**
- * Favourites with offline-first behaviour: network failures queue Room actions
- * and schedule WorkManager sync when connectivity returns.
+ * Favourites with offline-first behaviour (Riba ownership).
+ *
+ * Network failures queue Room actions and schedule WorkManager sync when
+ * connectivity returns (`NetworkType.CONNECTED`).
+ *
+ * References (IIE Harvard):
+ * Android Developers. 2024. *Save data in a local database using Room*. [Online].
+ * Available at: https://developer.android.com/training/data-storage/room
+ * [Accessed: 6 November 2026].
+ * Android Developers. 2023. *Schedule tasks with WorkManager*. [Online].
+ * Available at: https://developer.android.com/topic/libraries/architecture/workmanager
+ * [Accessed: 6 November 2026].
+ * CodingWithMitch. 2019. *Room Persistence Library - Intro*. [Online video].
+ * Available at: https://www.youtube.com/watch?v=Vsdt6ukcw0s
+ * [Accessed: 6 November 2026].
+ * Google Developers. 2020. *WorkManager: Easy, Deferred Background Work
+ * (Android Dev Summit '19)*. [Online video].
+ * Available at: https://www.youtube.com/watch?v=zhszywQt26A
+ * [Accessed: 6 November 2026].
  */
 class FavouriteOfflineRepository(private val context: Context) {
 
@@ -59,20 +75,12 @@ class FavouriteOfflineRepository(private val context: Context) {
         if (pending.isEmpty()) return Result.success(0)
         return try {
             val response = RetrofitClient.api.syncFavourites(
-                SyncRequest(
-                    pending.map {
-                        SyncAction(it.action, it.itemType, it.itemId, it.clientTimestamp)
-                    }
-                )
+                SyncRequest(SyncActionMapper.toSyncActions(pending))
             )
-            val completedIds = pending.filter { action ->
-                response.syncResults.any { result ->
-                    result.itemType.equals(action.itemType, ignoreCase = true) &&
-                        result.itemId == action.itemId &&
-                        result.action.equals(action.action, ignoreCase = true) &&
-                        result.success
-                }
-            }.map { it.id }
+            val successful = response.syncResults
+                .filter { it.success }
+                .map { Triple(it.action, it.itemType, it.itemId) }
+            val completedIds = SyncActionMapper.completedEntityIds(pending, successful)
             if (completedIds.isNotEmpty()) dao.deleteByIds(completedIds)
             val completedCount = completedIds.size
             val pendingCount = pending.size - completedCount

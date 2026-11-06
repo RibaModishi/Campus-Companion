@@ -5,7 +5,15 @@ import com.campuscompanion.api.models.ItemType
 import com.campuscompanion.api.models.LocationCategory
 import com.campuscompanion.api.models.SupportedLanguage
 
-/** Shared, backend-side validation rules for incoming request payloads. */
+/**
+ * Shared backend validation for request payloads (Riba ownership).
+ * Throws [BadRequestException] so StatusPages can return 400 without crashing.
+ *
+ * References (IIE Harvard):
+ * Android Developers. 2024. *Test your app*. [Online].
+ * Available at: https://developer.android.com/training/testing
+ * [Accessed: 6 November 2026].
+ */
 object Validation {
 
     private val emailRegex = Regex("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")

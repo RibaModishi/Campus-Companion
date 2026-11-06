@@ -3,9 +3,11 @@ package com.example.campus_companion_prog.ui.activities
 import android.content.Intent
 import android.Manifest
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -14,26 +16,37 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import coil.load
+import coil.transform.CircleCropTransformation
 import com.example.campus_companion_prog.R
 import com.example.campus_companion_prog.auth.BiometricHelper
 import com.example.campus_companion_prog.data.AuthRepository
 import com.example.campus_companion_prog.data.LocalPreferences
+import com.example.campus_companion_prog.data.ProfilePhotoRepository
 import com.example.campus_companion_prog.databinding.ActivitySettingsBinding
 import com.example.campus_companion_prog.i18n.LocaleHelper
 import kotlinx.coroutines.launch
 
 /**
  * Settings — profile from API, preferred language (API + local LocaleHelper),
- * push/biometric toggles stored on-device.
+ * push/biometric toggles, and Firebase Storage profile photo (Riba blob storage).
  */
 class SettingsActivity : LocalizedActivity() {
 
     private lateinit var binding: ActivitySettingsBinding
     private val authRepository = AuthRepository()
+    private val photoRepository = ProfilePhotoRepository()
     private lateinit var localPreferences: LocalPreferences
 
     /** Avoid firing switch listeners while we hydrate UI from disk/API. */
     private var suppressSwitchCallbacks = false
+
+    private val pickProfilePhoto = registerForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri: Uri? ->
+        if (uri == null) return@registerForActivityResult
+        uploadProfilePhoto(uri)
+    }
 
     private val requestNotificationPermission = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -64,11 +77,7 @@ class SettingsActivity : LocalizedActivity() {
         binding.btnSettingsBack.setOnClickListener { finish() }
 
         binding.btnDisplayNamePhoto.setOnClickListener {
-            Toast.makeText(
-                this,
-                getString(R.string.profile_photo_later),
-                Toast.LENGTH_SHORT
-            ).show()
+            pickProfilePhoto.launch("image/*")
         }
 
         binding.btnLanguage.setOnClickListener { showLanguagePicker() }
@@ -135,6 +144,44 @@ class SettingsActivity : LocalizedActivity() {
         binding.btnSignOut.setOnClickListener { signOut() }
 
         loadProfile()
+        showAvatar(photoRepository.currentPhotoUrl(this))
+    }
+
+    private fun uploadProfilePhoto(uri: Uri) {
+        Toast.makeText(this, getString(R.string.profile_photo_uploading), Toast.LENGTH_SHORT).show()
+        lifecycleScope.launch {
+            photoRepository.uploadAvatar(this@SettingsActivity, uri)
+                .onSuccess { profile ->
+                    showAvatar(profile.photoUrl)
+                    Toast.makeText(
+                        this@SettingsActivity,
+                        getString(R.string.profile_photo_updated),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+                .onFailure { error ->
+                    Log.w(TAG, "Photo upload failed: ${error.message}")
+                    Toast.makeText(
+                        this@SettingsActivity,
+                        error.message ?: getString(R.string.profile_photo_failed),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+        }
+    }
+
+    private fun showAvatar(url: String?) {
+        if (url.isNullOrBlank()) {
+            binding.ivAccountAvatar.visibility = View.GONE
+            binding.tvAccountInitials.visibility = View.VISIBLE
+            return
+        }
+        binding.ivAccountAvatar.visibility = View.VISIBLE
+        binding.tvAccountInitials.visibility = View.GONE
+        binding.ivAccountAvatar.load(url) {
+            transformations(CircleCropTransformation())
+            crossfade(true)
+        }
     }
 
     private fun loadProfile() {
@@ -147,6 +194,10 @@ class SettingsActivity : LocalizedActivity() {
                     binding.tvAccountInitials.text = initialsFor(profile.name)
                     localPreferences.preferredLanguage = profile.preferredLanguage
                     binding.tvSelectedLanguage.text = languageLabel(profile.preferredLanguage)
+                    if (!profile.photoUrl.isNullOrBlank()) {
+                        localPreferences.profilePhotoUrl = profile.photoUrl
+                        showAvatar(profile.photoUrl)
+                    }
                 }
                 .onFailure { error ->
                     Log.w(TAG, "Failed to load profile: ${error.message}")

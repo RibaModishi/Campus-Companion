@@ -156,6 +156,10 @@
     <string name="welcome_back">Welcome back, %1$s</string>
     <string name="language_device_only">Language saved on device only</string>
     <string name="profile_photo_later">Display name comes from your profile. Photo upload lands in a later sprint.</string>
+    <string name="profile_photo_uploading">Uploading photo…</string>
+    <string name="profile_photo_updated">Profile photo updated</string>
+    <string name="profile_photo_failed">Could not upload photo</string>
+    <string name="profile_photo_pick">Choose a profile photo</string>
     <string name="next">Next</string>
     <string name="previous">Previous</string>
     <string name="lorem_ipsum">Placeholder</string>

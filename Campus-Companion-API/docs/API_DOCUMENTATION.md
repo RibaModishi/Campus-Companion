@@ -57,6 +57,8 @@ Every error, from every endpoint, has this shape:
 | POST   | `/api/auth/profile`          | Required | Create (first login) or update the signed-in user's profile. |
 | GET    | `/api/users/me`              | Required | Fetch the signed-in user's profile. `404` if `POST /api/auth/profile` was never called. |
 | PUT    | `/api/users/me/settings`     | Required | Update settings (currently `preferredLanguage`). |
+| POST   | `/api/users/me/avatar`       | Required | Multipart blob upload (`file` = JPEG/PNG/WebP, max 5 MB). Stores bytes under `uploads/avatars/` and returns profile with `photoUrl`. |
+| GET    | `/uploads/avatars/{file}`    | Public   | Serves the uploaded avatar image bytes. |
 
 **POST /api/auth/profile**
 ```json

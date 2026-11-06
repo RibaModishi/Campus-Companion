@@ -15,3 +15,9 @@ API_BASE_URL=http://10.0.2.2:8090/
 
 ## Google Maps SDK for Android (optional for Navigator map)
 # MAPS_API_KEY=your_maps_sdk_key
+
+## Signed release APK / AAB (Play Store readiness — never commit the .jks)
+# STORE_FILE=C:\\path\\to\\campus-companion-upload.jks
+# STORE_PASSWORD=********
+# KEY_ALIAS=campus
+# KEY_PASSWORD=********
