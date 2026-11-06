@@ -153,6 +153,8 @@
     <string name="could_not_load">Could not load</string>
     <string name="could_not_save">Could not save</string>
     <string name="biometric_enabled">Biometric login preference saved</string>
+    <string name="biometric_enabled_need_password_once">Biometric enabled. Sign out, then sign in once with your password so unlock works next time on the Sign In screen.</string>
+    <string name="biometric_sign_in_setup_hint">Sign in once with email and password to activate biometric unlock.</string>
     <string name="biometric_disabled">Biometric login preference turned off</string>
     <string name="biometric_unavailable">Biometrics not available on this device.</string>
     <string name="cache_cleared">Local cache cleared</string>

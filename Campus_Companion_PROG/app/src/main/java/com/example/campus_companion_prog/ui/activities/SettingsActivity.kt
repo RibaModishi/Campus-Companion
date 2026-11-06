@@ -16,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import coil.load
 import coil.transform.CircleCropTransformation
 import com.example.campus_companion_prog.R
+import com.example.campus_companion_prog.auth.BiometricCredentialsStore
 import com.example.campus_companion_prog.auth.BiometricHelper
 import com.example.campus_companion_prog.data.AuthRepository
 import com.example.campus_companion_prog.data.LocalPreferences
@@ -125,7 +126,13 @@ class SettingsActivity : LocalizedActivity() {
                     subtitle = getString(R.string.confirm_biometric),
                     onSuccess = {
                         localPreferences.biometricEnabled = true
-                        Toast.makeText(this, getString(R.string.biometric_enabled), Toast.LENGTH_SHORT).show()
+                        val hasCreds = BiometricCredentialsStore.hasCredentials(this)
+                        Toast.makeText(
+                            this,
+                            if (hasCreds) getString(R.string.biometric_enabled)
+                            else getString(R.string.biometric_enabled_need_password_once),
+                            Toast.LENGTH_LONG
+                        ).show()
                     },
                     onError = { msg ->
                         suppressSwitchCallbacks = true
@@ -137,6 +144,7 @@ class SettingsActivity : LocalizedActivity() {
                 )
             } else {
                 localPreferences.biometricEnabled = false
+                BiometricCredentialsStore.clear(this)
                 Toast.makeText(this, getString(R.string.biometric_disabled), Toast.LENGTH_SHORT).show()
             }
         }

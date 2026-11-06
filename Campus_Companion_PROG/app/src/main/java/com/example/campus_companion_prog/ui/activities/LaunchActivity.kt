@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
 import com.example.campus_companion_prog.R
+import com.example.campus_companion_prog.auth.BiometricCredentialsStore
 import com.example.campus_companion_prog.auth.BiometricHelper
 import com.example.campus_companion_prog.data.AuthRepository
 import com.example.campus_companion_prog.data.LocalPreferences
@@ -14,15 +15,25 @@ class LaunchActivity : LocalizedActivity() {
 
     private lateinit var binding: ActivityLaunchBinding
     private val authRepository = AuthRepository()
+    private var biometricGateStarted = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityLaunchBinding.inflate(layoutInflater)
         setContentView(binding.root)
+    }
 
-        if (authRepository.isSignedIn()) {
-            val prefs = LocalPreferences(this)
-            if (prefs.biometricEnabled && BiometricHelper.canAuthenticate(this)) {
+    override fun onResume() {
+        super.onResume()
+        if (biometricGateStarted) return
+
+        val prefs = LocalPreferences(this)
+        val signedIn = authRepository.isSignedIn()
+        val bioReady = prefs.biometricEnabled && BiometricHelper.canAuthenticate(this)
+
+        when {
+            signedIn && bioReady -> {
+                biometricGateStarted = true
                 Log.i(TAG, "Existing session — biometric gate")
                 binding.root.alpha = 0.3f
                 BiometricHelper.prompt(
@@ -36,14 +47,19 @@ class LaunchActivity : LocalizedActivity() {
                         wireLaunchButtons()
                     }
                 )
-                return
             }
-            Log.i(TAG, "Existing session — routing to MainActivity")
-            goMain()
-            return
+            signedIn -> {
+                Log.i(TAG, "Existing session — routing to MainActivity")
+                goMain()
+            }
+            bioReady && BiometricCredentialsStore.hasCredentials(this) -> {
+                // Signed out but biometric unlock is set up — go to Sign In (auto-prompts).
+                biometricGateStarted = true
+                startActivity(Intent(this, SignInActivity::class.java))
+                finish()
+            }
+            else -> wireLaunchButtons()
         }
-
-        wireLaunchButtons()
     }
 
     private fun wireLaunchButtons() {

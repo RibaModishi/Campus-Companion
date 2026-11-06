@@ -6,7 +6,9 @@ import android.util.Log
 import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
 import com.example.campus_companion_prog.R
+import com.example.campus_companion_prog.auth.BiometricCredentialsStore
 import com.example.campus_companion_prog.data.AuthRepository
+import com.example.campus_companion_prog.data.LocalPreferences
 import com.example.campus_companion_prog.databinding.ActivityCreateAccountBinding
 import kotlinx.coroutines.launch
 
@@ -53,6 +55,9 @@ class CreateAccountActivity : LocalizedActivity() {
 
             result.onSuccess { profile ->
                 Log.i(TAG, "Account created")
+                if (LocalPreferences(this@CreateAccountActivity).biometricEnabled) {
+                    BiometricCredentialsStore.save(this@CreateAccountActivity, email, password)
+                }
                 Toast.makeText(
                     this@CreateAccountActivity,
                     getString(R.string.welcome_new_account, profile.name),
