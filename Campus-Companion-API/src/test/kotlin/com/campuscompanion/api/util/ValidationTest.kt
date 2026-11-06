@@ -5,19 +5,14 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertEquals
 
 /**
- * Starter example for Riba's "Unit testing" deliverable (recommendation, filtering,
- * sorting, duplicate prevention, event-warning logic - see Planning & Design doc,
- * Riba's Part table).
+ * API validation unit tests (Riba ownership).
  *
- * This file tests the validation rules that already exist in Validation.kt as a
- * template. Add sibling test files for the business rules you own, e.g.:
- *   - RecommendationRulesTest.kt   -> weather-to-location suitability scoring
- *   - EventSuitabilityTest.kt      -> isOutdoor + weather -> event warning text
- *   - FavouriteRulesTest.kt        -> duplicate-save prevention, item-type checks
- *   - EventOrderingTest.kt         -> "future events first" sorting/formatting
+ * Run: `./gradlew test` from `Campus-Companion-API/`.
  *
- * Run all tests with: ./gradlew test
- * (uses kotlin.test + ktor-server-test-host, already wired up in build.gradle.kts)
+ * References (IIE Harvard):
+ * Android Developers. 2024. *Test your app*. [Online].
+ * Available at: https://developer.android.com/training/testing
+ * [Accessed: 6 November 2026].
  */
 class ValidationTest {
 

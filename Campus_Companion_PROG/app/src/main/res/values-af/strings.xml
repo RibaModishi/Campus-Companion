@@ -156,6 +156,10 @@
     <string name="welcome_back">Welkom terug, %1$s</string>
     <string name="language_device_only">Taal slegs op toestel gestoor</string>
     <string name="profile_photo_later">Vertoonnaam kom van jou profiel. Foto-oplaaie kom later.</string>
+    <string name="profile_photo_uploading">Laai tans foto op…</string>
+    <string name="profile_photo_updated">Profielfoto is bygewerk</string>
+    <string name="profile_photo_failed">Kon nie foto oplaai nie</string>
+    <string name="profile_photo_pick">Kies ’n profielfoto</string>
     <string name="next">Volgende</string>
     <string name="previous">Vorige</string>
     <string name="lorem_ipsum">Plekhouer</string>

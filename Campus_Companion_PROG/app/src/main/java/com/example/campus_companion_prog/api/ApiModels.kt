@@ -14,6 +14,7 @@ data class UserProfile(
     val preferredLanguage: String,
     val createdAt: Long,
     val updatedAt: Long,
+    /** Absolute URL to the avatar blob served by the Ktor API (`/uploads/avatars/...`). */
     val photoUrl: String? = null,
     val fcmToken: String? = null
 )

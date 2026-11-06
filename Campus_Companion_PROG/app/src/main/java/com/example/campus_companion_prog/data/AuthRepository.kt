@@ -1,12 +1,12 @@
 package com.example.campus_companion_prog.data
 
 import android.util.Log
-import com.example.campus_companion_prog.api.PhotoUrlRequest
 import com.example.campus_companion_prog.api.RetrofitClient
 import com.example.campus_companion_prog.api.UpdateSettingsRequest
 import com.example.campus_companion_prog.api.UpsertProfileRequest
 import com.example.campus_companion_prog.api.UserProfile
 import com.example.campus_companion_prog.api.toApiError
+import com.example.campus_companion_prog.domain.AuthInputValidation
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
@@ -20,10 +20,18 @@ import kotlinx.coroutines.withTimeout
 import retrofit2.HttpException
 
 /**
- * Auth + profile business rules for Campus Companion.
+ * Auth + profile business rules for Campus Companion (Riba: validation / error handling).
  *
  * - [register]: Get Started flow — collects personal info, creates Firebase user + API profile
  * - [signIn]: Existing account flow — email/password only
+ *
+ * Client validation is delegated to [AuthInputValidation] so invalid input fails with
+ * clear messages instead of crashing the UI.
+ *
+ * References (IIE Harvard):
+ * Android Developers. 2024. *Test your app*. [Online].
+ * Available at: https://developer.android.com/training/testing
+ * [Accessed: 6 November 2026].
  */
 class AuthRepository(
     private val auth: FirebaseAuth = FirebaseAuth.getInstance()
@@ -34,7 +42,6 @@ class AuthRepository(
         private const val AUTH_TIMEOUT_MS = 20_000L
         private const val TIMEOUT_MESSAGE =
             "That took too long. Check your connection, then try again."
-        private val EMAIL_REGEX = Regex("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
     }
 
     val currentUser: FirebaseUser? get() = auth.currentUser
@@ -46,8 +53,10 @@ class AuthRepository(
         val name = fullName.trim()
         val normalisedEmail = email.trim().lowercase()
 
-        validateName(name)?.let { return Result.failure(IllegalArgumentException(it)) }
-        validateCredentials(normalisedEmail, password)?.let {
+        AuthInputValidation.validateName(name)?.let {
+            return Result.failure(IllegalArgumentException(it))
+        }
+        AuthInputValidation.validateCredentials(normalisedEmail, password)?.let {
             return Result.failure(IllegalArgumentException(it))
         }
 
@@ -94,7 +103,7 @@ class AuthRepository(
     /** Sign in an existing account (I already have an account). */
     suspend fun signIn(email: String, password: String): Result<UserProfile> {
         val normalisedEmail = email.trim().lowercase()
-        validateCredentials(normalisedEmail, password)?.let {
+        AuthInputValidation.validateCredentials(normalisedEmail, password)?.let {
             return Result.failure(IllegalArgumentException(it))
         }
 
@@ -145,7 +154,9 @@ class AuthRepository(
     /** Update the Firebase display name and keep the API profile in step. */
     suspend fun updateDisplayName(fullName: String): Result<UserProfile> {
         val name = fullName.trim()
-        validateName(name)?.let { return Result.failure(IllegalArgumentException(it)) }
+        AuthInputValidation.validateName(name)?.let {
+            return Result.failure(IllegalArgumentException(it))
+        }
         val user = currentUser
             ?: return Result.failure(IllegalStateException("Not signed in."))
 
@@ -187,22 +198,6 @@ class AuthRepository(
         }
     }
 
-    /** Persists a Firebase Storage download URL on the signed-in profile. */
-    suspend fun savePhotoUrl(photoUrl: String): Result<UserProfile> {
-        if (!isSignedIn()) {
-            return Result.failure(IllegalStateException("Not signed in."))
-        }
-        return try {
-            Result.success(
-                RetrofitClient.api.updatePhoto(PhotoUrlRequest(photoUrl))
-            )
-        } catch (ex: HttpException) {
-            Result.failure(apiFailure(ex))
-        } catch (ex: Exception) {
-            Result.failure(IllegalStateException(ex.message ?: "Could not save photo."))
-        }
-    }
-
     /**
      * Saves the profile on the API. If that server is down, still return a
      * local profile so signup can open the app instead of sitting on Creating….
@@ -226,7 +221,9 @@ class AuthRepository(
             email = user.email.orEmpty(),
             preferredLanguage = "en",
             createdAt = now,
-            updatedAt = now
+            updatedAt = now,
+            photoUrl = null,
+            fcmToken = null
         )
     }
 
@@ -253,20 +250,6 @@ class AuthRepository(
     fun signOut() {
         Log.i(TAG, "Signing out uid=${currentUser?.uid}")
         auth.signOut()
-    }
-
-    private fun validateName(name: String): String? = when {
-        name.isBlank() -> "Please enter your full name."
-        name.length < 2 -> "Name looks too short."
-        else -> null
-    }
-
-    private fun validateCredentials(email: String, password: String): String? = when {
-        email.isBlank() -> "Please enter your student email."
-        !EMAIL_REGEX.matches(email) -> "Please enter a valid email address."
-        password.isBlank() -> "Please enter your password."
-        password.length < 6 -> "Password must be at least 6 characters."
-        else -> null
     }
 
     private fun apiFailure(ex: HttpException): IllegalStateException {

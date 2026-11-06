@@ -57,7 +57,8 @@ Every error, from every endpoint, has this shape:
 | POST   | `/api/auth/profile`          | Required | Create (first login) or update the signed-in user's profile. |
 | GET    | `/api/users/me`              | Required | Fetch the signed-in user's profile. `404` if `POST /api/auth/profile` was never called. |
 | PUT    | `/api/users/me/settings`     | Required | Update settings (currently `preferredLanguage`). |
-| PUT    | `/api/users/me/photo`        | Required | Save the Firebase Storage download URL for the profile photo. `photoUrl` must start with `https://`. |
+| POST   | `/api/users/me/avatar`       | Required | Multipart blob upload (`file` = JPEG/PNG/WebP, max 5 MB). Stores bytes under `uploads/avatars/` and returns profile with `photoUrl`. |
+| GET    | `/uploads/avatars/{file}`    | Public   | Serves the uploaded avatar image bytes. |
 | PUT    | `/api/users/me/device`       | Required | Save this device's FCM token. Sends one confirmation push when the token changes. |
 
 **POST /api/auth/profile**

@@ -156,6 +156,10 @@
     <string name="welcome_back">Siyakwamukela, %1$s</string>
     <string name="language_device_only">Ulimi lugcinwe kudivayisi kuphela</string>
     <string name="profile_photo_later">Igama livela kuphrofayela yakho. Ukulayisha isithombe kuzofika kamuva.</string>
+    <string name="profile_photo_uploading">Iyalayisha isithombe…</string>
+    <string name="profile_photo_updated">Isithombe sephrofayela sibuyekeziwe</string>
+    <string name="profile_photo_failed">Ayikwazanga ukulayisha isithombe</string>
+    <string name="profile_photo_pick">Khetha isithombe sephrofayela</string>
     <string name="next">Okulandelayo</string>
     <string name="previous">Okwangaphambilini</string>
     <string name="lorem_ipsum">Okubekiwe</string>

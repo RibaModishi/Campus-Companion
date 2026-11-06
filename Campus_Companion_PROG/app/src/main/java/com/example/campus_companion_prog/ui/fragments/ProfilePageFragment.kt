@@ -1,7 +1,6 @@
 package com.example.campus_companion_prog.ui.fragments
 
 import android.content.Intent
-import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
 import android.text.InputType
@@ -14,18 +13,18 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import coil.load
+import coil.transform.CircleCropTransformation
 import com.example.campus_companion_prog.R
 import com.example.campus_companion_prog.data.AuthRepository
 import com.example.campus_companion_prog.data.CampusRepository
+import com.example.campus_companion_prog.data.LocalPreferences
 import com.example.campus_companion_prog.data.ProfilePhotoRepository
 import com.example.campus_companion_prog.databinding.FragmentProfilepageBinding
 import com.example.campus_companion_prog.ui.activities.LaunchActivity
 import com.example.campus_companion_prog.ui.activities.MainActivity
 import com.example.campus_companion_prog.ui.activities.SettingsActivity
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.net.URL
 
 class ProfilePageFragment : Fragment() {
 
@@ -34,9 +33,13 @@ class ProfilePageFragment : Fragment() {
     private val authRepository = AuthRepository()
     private val campusRepository = CampusRepository()
     private val photoRepository = ProfilePhotoRepository()
+    private lateinit var localPreferences: LocalPreferences
 
-    private val pickPhoto = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        if (uri != null) uploadPhoto(uri)
+    private val pickProfilePhoto = registerForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri: Uri? ->
+        if (uri == null) return@registerForActivityResult
+        uploadProfilePhoto(uri)
     }
 
     override fun onCreateView(
@@ -50,17 +53,17 @@ class ProfilePageFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        localPreferences = LocalPreferences(requireContext())
 
         binding.btnBack.setOnClickListener {
             requireActivity().onBackPressedDispatcher.onBackPressed()
         }
 
         binding.btnSettings.setOnClickListener {
-            val intent = Intent(requireContext(), SettingsActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(requireContext(), SettingsActivity::class.java))
         }
 
-        binding.btnEditAvatar.setOnClickListener { pickPhoto.launch("image/*") }
+        binding.btnEditAvatar.setOnClickListener { pickProfilePhoto.launch("image/*") }
         binding.menuEditProfile.setOnClickListener { editDisplayName() }
 
         binding.menuSavedItems.setOnClickListener {
@@ -71,11 +74,43 @@ class ProfilePageFragment : Fragment() {
             (activity as? MainActivity)?.navigateToTab(R.id.nav_alerts)
         }
 
-        binding.menuChangePhoto.setOnClickListener { pickPhoto.launch("image/*") }
-
+        binding.menuChangePhoto.setOnClickListener { pickProfilePhoto.launch("image/*") }
         binding.menuLogout.setOnClickListener { logOut() }
 
         loadProfile()
+        showAvatar(photoRepository.currentPhotoUrl(requireContext()))
+    }
+
+    private fun uploadProfilePhoto(uri: Uri) {
+        Toast.makeText(requireContext(), getString(R.string.profile_photo_uploading), Toast.LENGTH_SHORT).show()
+        viewLifecycleOwner.lifecycleScope.launch {
+            photoRepository.uploadAvatar(requireContext(), uri)
+                .onSuccess { profile ->
+                    showAvatar(profile.photoUrl)
+                    Toast.makeText(requireContext(), getString(R.string.profile_photo_updated), Toast.LENGTH_SHORT).show()
+                }
+                .onFailure { error ->
+                    Toast.makeText(
+                        requireContext(),
+                        error.message ?: getString(R.string.profile_photo_failed),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+        }
+    }
+
+    private fun showAvatar(url: String?) {
+        if (url.isNullOrBlank()) {
+            binding.ivUserAvatar.visibility = View.GONE
+            binding.tvUserInitials.visibility = View.VISIBLE
+            return
+        }
+        binding.ivUserAvatar.visibility = View.VISIBLE
+        binding.tvUserInitials.visibility = View.GONE
+        binding.ivUserAvatar.load(url) {
+            transformations(CircleCropTransformation())
+            crossfade(true)
+        }
     }
 
     private fun loadProfile() {
@@ -92,7 +127,10 @@ class ProfilePageFragment : Fragment() {
                 binding.tvUserName.text = profile.name
                 binding.tvUserEmail.text = profile.email
                 binding.tvUserInitials.text = initialsFor(profile.name)
-                profile.photoUrl?.let { showPhoto(it) }
+                if (!profile.photoUrl.isNullOrBlank()) {
+                    localPreferences.profilePhotoUrl = profile.photoUrl
+                    showAvatar(profile.photoUrl)
+                }
             }
             campusRepository.getFavourites().onSuccess { favourites ->
                 binding.tvStatSavedCount.text = favourites.orEmpty().size.toString()
@@ -121,53 +159,15 @@ class ProfilePageFragment : Fragment() {
                             Toast.makeText(requireContext(), getString(R.string.profile_updated), Toast.LENGTH_SHORT).show()
                         }
                         .onFailure { error ->
-                            Toast.makeText(requireContext(), error.message ?: getString(R.string.could_not_save), Toast.LENGTH_LONG).show()
+                            Toast.makeText(
+                                requireContext(),
+                                error.message ?: getString(R.string.could_not_save),
+                                Toast.LENGTH_LONG
+                            ).show()
                         }
                 }
             }
             .show()
-    }
-
-    private fun uploadPhoto(uri: Uri) {
-        viewLifecycleOwner.lifecycleScope.launch {
-            try {
-                val downloadUrl = photoRepository.uploadAvatar(uri)
-                authRepository.savePhotoUrl(downloadUrl)
-                    .onSuccess {
-                        showPhoto(downloadUrl)
-                        Toast.makeText(requireContext(), getString(R.string.profile_photo_saved), Toast.LENGTH_SHORT).show()
-                    }
-                    .onFailure { error ->
-                        Toast.makeText(
-                            requireContext(),
-                            error.message ?: getString(R.string.profile_photo_failed),
-                            Toast.LENGTH_LONG
-                        ).show()
-                    }
-            } catch (ex: Exception) {
-                Toast.makeText(
-                    requireContext(),
-                    ex.message ?: getString(R.string.profile_photo_failed),
-                    Toast.LENGTH_LONG
-                ).show()
-            }
-        }
-    }
-
-    private fun showPhoto(url: String) {
-        viewLifecycleOwner.lifecycleScope.launch {
-            val bitmap = withContext(Dispatchers.IO) {
-                try {
-                    URL(url).openStream().use { BitmapFactory.decodeStream(it) }
-                } catch (ex: Exception) {
-                    null
-                }
-            }
-            if (bitmap != null && _binding != null) {
-                binding.ivAvatar.setImageBitmap(bitmap)
-                binding.ivAvatar.visibility = View.VISIBLE
-            }
-        }
     }
 
     private fun logOut() {

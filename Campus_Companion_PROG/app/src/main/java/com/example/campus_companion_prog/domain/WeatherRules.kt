@@ -9,6 +9,17 @@ import com.example.campus_companion_prog.api.EventOrOpportunity
 
 /**
  * Weather-aware campus business rules (Riba ownership).
+ *
+ * Maps OpenWeather-style condition codes to location suitability and outdoor
+ * event banners used on Navigate and Events screens.
+ *
+ * References (IIE Harvard):
+ * OpenWeather. 2024. *Current weather data*. [Online].
+ * Available at: https://openweathermap.org/current
+ * [Accessed: 6 November 2026].
+ * Android Developers. 2024. *Test your app*. [Online].
+ * Available at: https://developer.android.com/training/testing
+ * [Accessed: 6 November 2026].
  */
 object WeatherRules {
 

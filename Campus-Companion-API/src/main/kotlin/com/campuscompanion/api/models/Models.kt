@@ -37,6 +37,7 @@ data class UserProfile(
     val preferredLanguage: String = SupportedLanguage.DEFAULT,
     val createdAt: Long = 0L,
     val updatedAt: Long = 0L,
+    /** Public URL for the avatar blob stored by the API (not Firestore binary). */
     val photoUrl: String? = null,
     val fcmToken: String? = null
 )

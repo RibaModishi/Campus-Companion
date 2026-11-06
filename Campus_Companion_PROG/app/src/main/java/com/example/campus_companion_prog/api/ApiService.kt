@@ -1,11 +1,14 @@
 package com.example.campus_companion_prog.api
 
+import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.PUT
+import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -26,8 +29,10 @@ interface CampusCompanionApi {
     @PUT("api/users/me/settings")
     suspend fun updateSettings(@Body body: UpdateSettingsRequest): UserProfile
 
-    @PUT("api/users/me/photo")
-    suspend fun updatePhoto(@Body body: PhotoUrlRequest): UserProfile
+    /** Multipart field name must be `file` (JPEG/PNG/WebP). */
+    @Multipart
+    @POST("api/users/me/avatar")
+    suspend fun uploadAvatar(@Part file: MultipartBody.Part): UserProfile
 
     @PUT("api/users/me/device")
     suspend fun registerDevice(@Body body: DeviceRegistrationRequest): UserProfile
