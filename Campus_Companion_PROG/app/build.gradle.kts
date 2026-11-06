@@ -23,7 +23,8 @@ val apiBaseUrl = localProperties.getProperty("API_BASE_URL")
     .orEmpty()
     .ifBlank { providers.gradleProperty("API_BASE_URL").orNull.orEmpty() }
     .ifBlank { System.getenv("API_BASE_URL").orEmpty() }
-    .ifBlank { "http://10.0.2.2:8090/" }
+    // Hosted API (Fly.io) so physical phones / markers work without a local server.
+    .ifBlank { "https://campus-companion-api.fly.dev/" }
     .let { if (it.endsWith("/")) it else "$it/" }
     .replace("\\", "\\\\")
     .replace("\"", "\\\"")

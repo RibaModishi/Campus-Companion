@@ -4,6 +4,13 @@ build
 .idea
 *.iml
 firebase-service-account.json
+firebase-service-account.example.json
+*-firebase-adminsdk-*.json
+openweather.local
 .env
 postman
 docs
+uploads
+cloudflared*
+*.exe
+.kotlin

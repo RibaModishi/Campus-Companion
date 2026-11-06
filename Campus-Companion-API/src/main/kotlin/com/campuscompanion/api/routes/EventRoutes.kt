@@ -65,7 +65,6 @@ fun Route.eventRoutes(eventRepository: EventRepository) {
         )
         call.respond(HttpStatusCode.Created, created)
     }
-}
 
     put("/api/events/{id}") {
         val id = call.parameters["id"] ?: throw BadRequestException("Missing event id")
@@ -94,3 +93,4 @@ fun Route.eventRoutes(eventRepository: EventRepository) {
 
         call.respond(HttpStatusCode.OK, updated)
     }
+}

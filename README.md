@@ -60,6 +60,7 @@ The project consists of an Android client and a Kotlin/Ktor REST API. Firebase A
 | Handover | [`Campus-Companion-API/docs/HANDOVER.md`](Campus-Companion-API/docs/HANDOVER.md) |
 | Phone `API_BASE_URL` setup | [`Campus_Companion_PROG/local.properties.example`](Campus_Companion_PROG/local.properties.example) |
 | Play Store screenshots + signed APK | [`docs/play-store/`](docs/play-store/) |
+| Hosted API (no local server needed) | https://campus-companion-api.fly.dev/ |
 
 ---
 

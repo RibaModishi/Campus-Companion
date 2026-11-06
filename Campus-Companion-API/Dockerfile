@@ -6,7 +6,8 @@ WORKDIR /app
 COPY gradlew gradlew.bat ./
 COPY gradle ./gradle
 COPY build.gradle.kts settings.gradle.kts gradle.properties ./
-RUN chmod +x gradlew
+# Windows checkouts often ship CRLF shebangs; strip CR so Linux can exec gradlew.
+RUN sed -i 's/\r$//' gradlew && chmod +x gradlew
 
 COPY src ./src
 RUN ./gradlew installDist --no-daemon

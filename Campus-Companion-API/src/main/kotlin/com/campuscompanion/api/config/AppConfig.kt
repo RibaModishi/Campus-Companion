@@ -24,11 +24,32 @@ object AppConfig {
      * Path to the Firebase service-account JSON credentials file.
      * Download this from Firebase Console > Project Settings > Service Accounts
      * for project [firebaseProjectId] and NEVER commit it to git.
+     *
+     * Hosted platforms can instead set `FIREBASE_CREDENTIALS_JSON` to the raw JSON
+     * (or base64). That value is written to a temp file once at startup.
      */
-    val firebaseCredentialsPath: String
-        get() = System.getenv("FIREBASE_CREDENTIALS_PATH")
+    val firebaseCredentialsPath: String by lazy {
+        materialiseCredentialsFromEnv()
+            ?: System.getenv("FIREBASE_CREDENTIALS_PATH")
             ?: System.getenv("GOOGLE_APPLICATION_CREDENTIALS")
             ?: "firebase-service-account.json"
+    }
+
+    private fun materialiseCredentialsFromEnv(): String? {
+        val raw = System.getenv("FIREBASE_CREDENTIALS_JSON")?.takeIf { it.isNotBlank() } ?: return null
+        val json = if (raw.trimStart().startsWith("{")) {
+            raw
+        } else {
+            try {
+                java.util.Base64.getDecoder().decode(raw).toString(Charsets.UTF_8)
+            } catch (_: IllegalArgumentException) {
+                raw
+            }
+        }
+        val file = java.io.File(System.getProperty("java.io.tmpdir"), "firebase-service-account.json")
+        file.writeText(json)
+        return file.absolutePath
+    }
 
     /** Firebase project ID, used for logging/diagnostics only (not required by the SDK itself). */
     val firebaseProjectId: String
